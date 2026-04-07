@@ -1,0 +1,37 @@
+---
+description: Match API — Express 5, ESM, Prisma adapter, routes, JSON errors
+globs: api/**
+alwaysApply: false
+---
+
+# Match — API (`api/`)
+
+## Patterns
+
+- Follow existing **Express + Prisma** patterns: routers in `src/routes/`, shared client from `src/db.ts`, mount in `src/types.ts`. Reuse that structure instead of duplicating DB access or middleware.
+
+## Stack
+
+- **Express 5**, **TypeScript**, **ESM** (`"type": "module"`). Local imports use **`.js` extensions** in source (e.g. `from "./db.js"`) for Node ESM output.
+- **Prisma 7** with **`@prisma/adapter-pg`** — use the shared client from `src/db.ts` only; do not instantiate `PrismaClient` in route files.
+
+## Structure
+
+- **Entry**: `src/types.ts` — middleware, health check, mount routers under `/users`, `/admin`, etc.
+- **Routes**: `src/routes/*.ts` — one `Router` per file, `export default router`.
+- **Schema / migrations**: `prisma/schema.prisma`; run Prisma CLI from the `api` workspace.
+
+## HTTP conventions
+
+- **JSON body**: `express.json()` is already applied.
+- **Errors**: respond with JSON like `{ error: "message" }` and appropriate status (**400** validation, **404** missing resource, **201** create when applicable, **204** delete without body).
+- **Input**: trim strings; validate IDs and required fields before calling Prisma.
+
+## Config
+
+- **`DATABASE_URL`** is required for `db.ts`. **CORS** uses `FRONTEND_URL` when set.
+- Use `dotenv` via `import "dotenv/config"` at the server entry (already in `types.ts`).
+
+## Quality
+
+- Keep handlers **async/await** with explicit `return` on early responses. Run `npm run lint` in `api` with **zero warnings**.

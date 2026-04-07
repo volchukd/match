@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Env files — commit only .env.example, never real values
+.env
+.env.production
+.env.local
+.env.*.local
+**/.env
+**/.env.production
+**/.env.local
+**/.env.*.local
+!**/.env.example
+
+# Build
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes
+postgres_data/
+
+# Local DB dumps (may contain secrets / PII)
+backups/

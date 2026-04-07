@@ -1,0 +1,11 @@
+# Cursor rules — Match
+
+| File | When it applies |
+|------|------------------|
+| `match-project.mdc` | Always — monorepo, git, TS, Docker, env, API boundaries, **frontend component folder layout** |
+| `match-api.mdc` | Files under `api/` |
+| `match-frontend.mdc` | Files under `frontend/` |
+| `ai-models.mdc` | Always — default vs fast vs thorough behavior |
+| `ai-tests.mdc` | Test files (`*.test.*`, `*.spec.*`, `__tests__/`, `test/`) |
+| `ai-refactor.mdc` | On demand — tag `@ai-refactor` in chat |
+| `ai-code-review.mdc` | On demand — tag `@ai-code-review` in chat |

@@ -1,0 +1,84 @@
+import type { NextAuthConfig, User } from "next-auth";
+import type { JWT } from "next-auth/jwt";
+import "./types";
+import { fetchUserSessionVersion } from "./fetch-user-session-version";
+
+function classifyAuthKind(userId: string): "dev" | "credentials" | "oauth" {
+  if (userId.startsWith("dev:")) {
+    return "dev";
+  }
+  if (/^\d+$/.test(userId)) {
+    return "credentials";
+  }
+  return "oauth";
+}
+
+function clearSessionToken(token: JWT): JWT {
+  const next: JWT = { ...token };
+  delete next.sub;
+  delete next.sessionVersion;
+  delete next.authKind;
+  delete next.name;
+  delete next.email;
+  delete next.picture;
+  return next;
+}
+
+export const authCallbacks = {
+  async jwt({ token, user }) {
+    const u = user as User | undefined;
+
+    if (u?.id) {
+      token.sub = u.id;
+      token.name = u.name ?? null;
+      token.email = u.email ?? null;
+      token.authKind = classifyAuthKind(u.id);
+      if (token.authKind === "dev") {
+        token.sessionVersion = u.sessionVersion ?? 0;
+      } else if (token.authKind === "credentials") {
+        token.sessionVersion = typeof u.sessionVersion === "number" ? u.sessionVersion : 0;
+      } else {
+        delete token.sessionVersion;
+      }
+      return token;
+    }
+
+    if (!token.sub || !token.authKind) {
+      return token;
+    }
+
+    if (token.authKind === "dev" || token.authKind === "oauth") {
+      return token;
+    }
+
+    const current = await fetchUserSessionVersion(token.sub);
+    if (
+      current === null ||
+      typeof token.sessionVersion !== "number" ||
+      current !== token.sessionVersion
+    ) {
+      return clearSessionToken(token);
+    }
+
+    return token;
+  },
+
+  async session({ session, token }) {
+    if (!token.sub) {
+      return { ...session, user: null };
+    }
+
+    /** Always attach `id` (and token-backed name/email) so client hooks can match the signed-in user to DB rows. */
+    const prev = session.user;
+    return {
+      ...session,
+      user: {
+        ...prev,
+        id: token.sub,
+        name: typeof token.name === "string" ? token.name : (prev?.name ?? null),
+        email: typeof token.email === "string" ? token.email : (prev?.email ?? null),
+        image: prev?.image ?? null,
+      },
+    };
+  },
+} satisfies NextAuthConfig["callbacks"];

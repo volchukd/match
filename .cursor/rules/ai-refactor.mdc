@@ -1,0 +1,11 @@
+---
+description: AI rules for refactoring — reference with @ai-refactor when you want this behavior
+alwaysApply: false
+---
+
+# AI — refactoring
+
+- For `frontend/src/components/`, respect **form** vs **common** vs **admin/shared** vs **admin feature folders** (e.g. `users/`; see `match-project.mdc`); do not collapse admin into a single folder or move inputs back to `common/`.
+- Prefer small, incremental steps; keep behavior unchanged unless the user asked otherwise.
+- Preserve existing APIs and signatures where possible; call out breaking changes explicitly.
+- After refactors, run **lint** (and tests if present); mention that in the reply when relevant.

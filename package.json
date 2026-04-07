@@ -1,0 +1,20 @@
+{
+  "name": "match",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "db:generate": "npm run db:generate --workspace=api",
+    "lint": "npm run lint --workspace=frontend --workspace=api",
+    "format": "npm run format --workspace=frontend --workspace=api",
+    "typecheck": "npm run db:generate && npm run typecheck --workspace=api && npx tsc --noEmit -p frontend/tsconfig.json"
+  },
+  "workspaces": [
+    "frontend",
+    "api"
+  ],
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0"
+  }
+}

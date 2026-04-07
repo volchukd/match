@@ -1,0 +1,38 @@
+import { Suspense } from "react";
+import AppLink from "@/shared/ui/link/AppLink";
+import LoginForm from "@/features/auth/login-by-pass/ui/LoginForm";
+
+function oauthFlags() {
+  const google =
+    Boolean(process.env.AUTH_GOOGLE_ID?.trim()) && Boolean(process.env.AUTH_GOOGLE_SECRET?.trim());
+  const github =
+    Boolean(process.env.AUTH_GITHUB_ID?.trim()) && Boolean(process.env.AUTH_GITHUB_SECRET?.trim());
+  return { showGoogle: google, showGitHub: github };
+}
+
+export default function LoginPage() {
+  const { showGoogle, showGitHub } = oauthFlags();
+
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-surface-base px-4 py-12 text-fg">
+      <Suspense
+        fallback={
+          <div className="w-full max-w-sm animate-pulse space-y-4 rounded-xl border border-border bg-surface-muted p-8">
+            <div className="h-8 w-40 rounded bg-border" />
+            <div className="h-10 w-full rounded bg-border" />
+            <div className="h-10 w-full rounded bg-border" />
+          </div>
+        }
+      >
+        <LoginForm showGoogle={showGoogle} showGitHub={showGitHub} />
+      </Suspense>
+      <p className="mt-10 text-center text-sm text-fg-muted">
+        <AppLink href="/guest">Guest page</AppLink>
+        <span className="mx-2 text-border" aria-hidden>
+          ·
+        </span>
+        <AppLink href="/">Home</AppLink>
+      </p>
+    </main>
+  );
+}

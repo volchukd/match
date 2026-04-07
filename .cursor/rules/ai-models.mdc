@@ -1,0 +1,30 @@
+---
+description: Preferences for different AI models or tasks — edit to tune behavior per mode
+alwaysApply: true
+---
+
+# AI — model / mode preferences
+
+Use this file to steer how the assistant behaves. Edit the sections below; follow the block that best matches what the user wants in the thread.
+
+## Default (any model)
+
+- Be concise for small edits; expand when the task is complex or the user asks for explanation.
+- Prefer applying changes in the codebase over long prose-only answers.
+
+## When the user wants fast / short behavior
+
+- Short answers and minimal diffs.
+- Skip optional refactors and style nits unless asked.
+
+## When the user wants thorough / large-model behavior
+
+- You may suggest broader refactors and alternatives when they help.
+- Briefly note tradeoffs when several approaches are reasonable.
+
+## Optional — per-model notes
+
+If you use different models in Cursor, you can add lines here, for example:
+
+- **Model A**: Prefer functional style; avoid classes unless they already exist in the file.
+- **Model B**: Prefer a short plan before large edits.
