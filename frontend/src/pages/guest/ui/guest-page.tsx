@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import AppLink from "@/shared/ui/link/AppLink";
+import LocaleSwitcher from "@/shared/ui/locale-switcher/LocaleSwitcher";
 
 export default function GuestPage() {
   const t = useTranslations();
@@ -14,6 +15,9 @@ export default function GuestPage() {
             {t("common.signIn")}
           </AppLink>
         </p>
+        <div className="mt-8 flex justify-center">
+          <LocaleSwitcher />
+        </div>
       </div>
     </main>
   );

@@ -15,3 +15,18 @@ export async function createUser(body: User.CreateBody): Promise<User.Public> {
   );
   return data;
 }
+
+/** PATCH /users/:id — update profile (server-side; caller must enforce ownership). */
+export async function patchUserProfile(
+  userId: number,
+  body: User.UpdateProfileBody,
+): Promise<User.Public> {
+  const { data } = await axios.patch<
+    User.Public,
+    AxiosResponse<User.Public>,
+    User.UpdateProfileBody
+  >(`${USERS_URL}/${userId}`, body, {
+    headers: { "Content-Type": "application/json" },
+  });
+  return data;
+}

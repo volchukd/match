@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import AppButton from "@/shared/ui/button/AppButton";
 import AppLink from "@/shared/ui/link/AppLink";
 import FormField from "@/shared/ui/form-field/FormField";
+import LocaleSwitcher from "@/shared/ui/locale-switcher/LocaleSwitcher";
 import OAuthButtons from "@/features/auth/login-by-pass/ui/OAuthButtons";
 import { useRegister } from "@/features/auth/register/model/useRegister";
 
@@ -80,12 +81,29 @@ export default function RegisterForm({ showGoogle, showGitHub }: RegisterFormPro
         </AppButton>
       </form>
 
-      <p className="text-center text-sm text-fg-muted">
-        {t("alreadyHaveAccount")}{" "}
-        <AppLink href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}>
-          {tc("signIn")}
-        </AppLink>
-      </p>
+      <footer className="space-y-6 border-t border-border pt-6">
+        <p className="text-center text-sm text-fg-muted">
+          {t("alreadyHaveAccount")}{" "}
+          <AppLink href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}>
+            {tc("signIn")}
+          </AppLink>
+        </p>
+        <nav className="flex flex-wrap items-center justify-center gap-x-2 text-sm text-fg-muted sm:gap-x-3">
+          <AppLink href="/guest" className="shrink-0">
+            {tc("guestPage")}
+          </AppLink>
+          <span className="select-none text-border" aria-hidden>
+            ·
+          </span>
+          <AppLink href="/" className="shrink-0">
+            {tc("home")}
+          </AppLink>
+          <span className="select-none text-border" aria-hidden>
+            ·
+          </span>
+          <LocaleSwitcher />
+        </nav>
+      </footer>
     </div>
   );
 }
