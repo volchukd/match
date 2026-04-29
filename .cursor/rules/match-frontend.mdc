@@ -1,0 +1,63 @@
+---
+description: Match frontend — Next.js App Router, Redux, Tailwind tokens, API URLs, Sonner toasts
+globs: frontend/**
+alwaysApply: false
+---
+
+# Match — frontend (`frontend/`)
+
+## Patterns
+
+- Prefer extending **existing slices and modules** over parallel implementations.
+- **Import direction**: `shared` → `entities` → `widgets` → `features` → `pages` → `app`. No upward imports. (**Features** compose **widgets** + **entities** + **shared**.)
+- **`store/index.ts` may import reducers from `features/**/model`** to register them; feature UI imports thunks from its own `model/`. Avoid feature UI importing types from the slice when the same shape exists on **`entities`** (`AdminUser.Public`, etc.).
+
+## Stack
+
+- **Next.js 16** App Router, **React 19**, **Redux Toolkit** — store root in `src/store/index.ts`; feature slices under `src/features/<feature>/model/`; typed hooks in `src/hooks/redux.ts`.
+- **Tailwind CSS v4** via `src/app/globals.css`.
+- **Toasts**: **Sonner** (`sonner`) — global UI via `AppToaster` in `src/app/layout.tsx`; call `toast` from client components only.
+
+## Styling
+
+- **Colors**: use only **theme tokens** from `@theme` in `globals.css` (e.g. `bg-surface-base`, `text-fg`, `border-border`, `text-danger`). Do **not** use raw palette utilities like `bg-white`, `text-neutral-600`, `text-red-600` in components or pages.
+- Add or adjust colors by changing **`@theme`** variables, not one-off classes.
+
+## Structure
+
+- **`src/app/`**: layouts, `globals.css`, **`app/providers/`** (e.g. `StoreProvider`), thin **`page.tsx`** files, **`app/api/**`** BFF routes.
+- **Thin routes**: `app/**/page.tsx` should **`export { default } from "@/pages/.../ui/..."`** or `import X from "@/pages/..."; export default X`. Put **`export const metadata`** in the same `app/**/page.tsx` when needed; page UI lives in **`pages/`**.
+- **`src/pages/`**: mirror routes as **`pages/<segment>/ui/<name>-page.tsx`** (e.g. `pages/login/ui/login-page.tsx`, `pages/admin/admin-user/ui/admin-user-page.tsx`). Compose **widgets**, **features**, **shared**; wire Redux/session here when it is page-level.
+- **`src/features/<feature>/`**: **`ui/`** (scenario components), **`model/`** (e.g. `adminSlice.ts`, `AuthSessionProvider.tsx` for that feature).
+- **`src/widgets/<name>/`**: admin- or domain-branded composites reused across **`pages/`**; keep **`shared/ui/`** free of role-specific names (`Admin*` belongs in **widgets** or **features**, not **shared**).
+- **`src/entities/<entity>/`**: **`model/types`**, **`api/`** for server-side calls used by **`app/api/**`**.
+- **`src/shared/ui/`**: primitives only (`AppButton`, `AppLink`, `AppInput`, `AppToaster`, …).
+- **`src/shared/config/api.ts`**: `API_BASE_URL_SERVER`, `API_BASE_URL_PUBLIC`.
+- **`src/shared/lib/`**: auth (`shared/lib/auth/**`), `thunk-error`, etc.
+- **`src/store/index.ts`**: `configureStore` + reducer map; import feature reducers from **`@/features/.../model/...`**.
+- **`src/app/api/**`**: use **`API_BASE_URL_SERVER`** and **`entities/**/api`** where applicable.
+- **Thunk errors**: `src/shared/lib/thunk-error.ts` — `thunkErrorMessage` after RTK `unwrap()` failures.
+
+## Toasts (Sonner)
+
+- Keep a **single** `<AppToaster />` in the root layout; do not mount another `Toaster` or duplicate Sonner CSS imports elsewhere.
+- Use **`toast.success` / `toast.error`** (and sparingly `toast.message`) for transient feedback after actions (save, fetch failure, etc.). Pages and components that trigger mutations should be **client** components where `toast` is called.
+- With **RTK async thunks**, prefer **`await dispatch(myThunk(args)).unwrap()`** inside `try/catch`, then `toast.success(...)` or **`toast.error(thunkErrorMessage(err, "Short fallback"))`**.
+- Global toast appearance (position, borders, theme classes) lives in **`AppToaster`** — adjust there instead of per-call raw palette classes.
+
+## Types (`src/entities/<entity>/model/`)
+
+- **Per entity**: model types under `src/entities/<entity>/model/` (e.g. `entities/user/model/types.ts`). Do **not** put domain DTOs in a file named `prisma.ts`.
+- **Namespaces**: use `User` for public `/users` (and shared JSON shapes). Use `AdminUser` for admin routes/UI bodies; reuse the same record shape via aliases (e.g. `AdminUser.Public` = `User.Public`) instead of duplicating fields.
+- **Imports**: `import type { User, AdminUser } from "@/entities/user/model/types"` — reference `User.Public`, `AdminUser.CreateBody`, etc. UI that only needs the row shape should use `AdminUser.Public` from entities, not types re-exported from Redux slices.
+- **Prisma**: `@prisma/client` stays server-side in the API; the frontend types file may `import type { User as PrismaUserRow }` only to derive API shapes, not to expose Prisma models to components.
+- **ESLint**: `no-namespace` is disabled only for entity model type files where `User` / `AdminUser` namespaces are used; elsewhere prefer modules.
+
+## Data fetching
+
+- **Client**: use `API_BASE_URL_PUBLIC` (or env that resolves from the browser).
+- **Server** (RSC, route handlers): use `API_BASE_URL_SERVER` so Docker service hostnames work.
+
+## Quality
+
+- Match existing patterns (imports, component style). Run `npm run lint` in `frontend` with **zero warnings**.

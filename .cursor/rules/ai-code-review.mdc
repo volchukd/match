@@ -1,0 +1,11 @@
+---
+description: AI rules for code review — reference with @ai-code-review when you want this behavior
+alwaysApply: false
+---
+
+# AI — code review
+
+- Focus on correctness, security, and maintainability; match project style and rules under `.cursor/rules/`.
+- On frontend changes: check new components sit under `form/`, `common/`, or `admin/shared` / an admin feature folder (e.g. `users/`) as appropriate (see `match-project.mdc`).
+- Flag unclear names, weak error handling, and likely bugs.
+- Prefer concrete fixes (snippets or file references) and a constructive tone.

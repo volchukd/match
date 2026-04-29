@@ -1,0 +1,21 @@
+# After context loss — Match
+
+If conversation context was summarized or rules feel stale, reload them before continuing.
+
+## Step 1 — Re-read
+
+Read with the Read tool:
+
+- `.cursor/CLAUDE.md`
+- `.cursor/MEMORY.md`
+- `.cursor/rules/match-project.mdc` (always-on project rules)
+
+If the task touches a specific area, also read `match-api.mdc` or `match-frontend.mdc`.
+
+## Step 2 — List
+
+Briefly list the constraints you must follow (git, TS, layout, styling tokens, API patterns, etc.).
+
+## Step 3 — Resume
+
+From the thread, state what was in progress and the next concrete step, then continue with those rules applied.

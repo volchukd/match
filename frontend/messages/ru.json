@@ -1,0 +1,99 @@
+{
+  "common": {
+    "signOut": "Выйти",
+    "signIn": "Войти",
+    "home": "Главная",
+    "guestPage": "Гостевая страница",
+    "openAdmin": "Открыть админку",
+    "loading": "Загрузка…",
+    "save": "Сохранить",
+    "saving": "Сохранение…",
+    "update": "Обновить",
+    "orEmail": "или email"
+  },
+  "home": {
+    "title": "Главная",
+    "signedInAs": "Вы вошли как"
+  },
+  "guest": {
+    "title": "Гость",
+    "description": "Эта страница доступна без входа. Войдите, чтобы использовать остальные функции приложения."
+  },
+  "login": {
+    "title": "Войти",
+    "subtitle": "Используйте свой аккаунт чтобы продолжить",
+    "emailLabel": "Email",
+    "passwordLabel": "Пароль",
+    "submitIdle": "Войти",
+    "submitBusy": "Вход…",
+    "noAccount": "Нет аккаунта?",
+    "createOne": "Создать",
+    "continueWithGoogle": "Продолжить с Google",
+    "continueWithGitHub": "Продолжить с GitHub",
+    "errorInvalidCredentials": "Неверный email или пароль.",
+    "errorGeneric": "Ошибка входа. Попробуйте снова."
+  },
+  "register": {
+    "title": "Создать аккаунт",
+    "subtitle": "Зарегистрируйтесь, чтобы начать",
+    "nameLabel": "Имя",
+    "emailLabel": "Email",
+    "passwordLabel": "Пароль",
+    "passwordHint": "Минимум {min} символов",
+    "confirmPasswordLabel": "Подтвердите пароль",
+    "submitIdle": "Создать аккаунт",
+    "submitBusy": "Создание…",
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "continueWithGoogle": "Продолжить с Google",
+    "continueWithGitHub": "Продолжить с GitHub",
+    "errorPasswordMismatch": "Пароли не совпадают.",
+    "errorPasswordTooShort": "Пароль должен содержать минимум {min} символов.",
+    "errorGeneric": "Не удалось создать аккаунт.",
+    "accountCreatedSignIn": "Аккаунт создан. Войдите с помощью email и пароля.",
+    "accountCreatedSignInFailed": "Аккаунт создан, но вход не удался. Попробуйте войти."
+  },
+  "admin": {
+    "usersTitle": "Пользователи",
+    "createUserTitle": "Создать пользователя",
+    "backToUsers": "Назад к пользователям",
+    "createUser": "Создать пользователя",
+    "loadingUsers": "Загрузка пользователей...",
+    "table": {
+      "colId": "ID",
+      "colCreated": "Создан",
+      "colProfile": "Имя и email",
+      "colPassword": "Пароль",
+      "colSessions": "Сессии"
+    },
+    "password": {
+      "placeholder": "Новый пароль",
+      "updateIdle": "Обновить",
+      "updateBusy": "Сохранение…",
+      "successToast": "Пароль обновлён",
+      "errorFallback": "Не удалось изменить пароль"
+    },
+    "profile": {
+      "namePlaceholder": "Имя",
+      "emailPlaceholder": "Email",
+      "saveIdle": "Сохранить",
+      "saveBusy": "Сохранение…",
+      "successToast": "Профиль сохранён",
+      "errorFallback": "Не удалось обновить профиль"
+    },
+    "sessions": {
+      "revokeIdle": "Выйти везде",
+      "revokeBusy": "Отзыв…",
+      "successToast": "Сессии пользователя отозваны",
+      "errorFallback": "Не удалось отозвать сессии"
+    },
+    "createForm": {
+      "namePlaceholder": "Имя",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Пароль (минимум 8 символов)",
+      "submitIdle": "Создать пользователя",
+      "submitBusy": "Создание...",
+      "successMessage": "Пользователь успешно создан.",
+      "errorPrefix": "Ошибка:"
+    }
+  }
+}

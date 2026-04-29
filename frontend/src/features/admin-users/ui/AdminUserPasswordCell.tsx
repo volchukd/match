@@ -1,0 +1,60 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { thunkErrorMessage } from "@/shared/lib/thunk-error";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import { changeAdminUserPassword } from "@/features/admin-users/model/adminSlice";
+import AppButton from "@/shared/ui/button/AppButton";
+import AppInput from "@/shared/ui/input/AppInput";
+
+const MIN_LEN = 8;
+
+interface AdminUserPasswordCellProps {
+  userId: number;
+}
+
+export default function AdminUserPasswordCell({ userId }: AdminUserPasswordCellProps) {
+  const dispatch = useAppDispatch();
+  const passwordChangeUserId = useAppSelector((s) => s.admin.passwordChangeUserId);
+  const t = useTranslations("admin.password");
+
+  const [password, setPassword] = useState("");
+
+  const busy = passwordChangeUserId === userId;
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (password.length < MIN_LEN) return;
+
+    try {
+      await dispatch(changeAdminUserPassword({ userId, password })).unwrap();
+      setPassword("");
+      toast.success(t("successToast"));
+    } catch (err: unknown) {
+      toast.error(thunkErrorMessage(err, t("errorFallback")));
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex min-w-[220px] flex-col gap-2 py-1">
+      <div className="flex flex-wrap items-end gap-2">
+        <AppInput
+          type="password"
+          placeholder={t("placeholder")}
+          value={password}
+          autoComplete="new-password"
+          disabled={busy}
+          className="min-w-[140px] flex-1"
+          onChange={(event) => {
+            setPassword(event.target.value);
+          }}
+        />
+        <AppButton type="submit" disabled={busy || password.length < MIN_LEN} variant="secondary">
+          {busy ? t("updateBusy") : t("updateIdle")}
+        </AppButton>
+      </div>
+    </form>
+  );
+}

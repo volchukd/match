@@ -1,0 +1,67 @@
+---
+description: Match monorepo — architecture, workspaces, Docker, env, cross-cutting conventions
+alwaysApply: true
+---
+
+# Match — project-wide
+
+## Workflow
+
+- **Git**: do not run git unless the user asks (no `commit`, `push`, `pull`, `stash`, `reset`, `checkout` that changes state, `rebase`, `merge`, `add`, `rm`, etc.). Read-only is fine: `status`, `diff`, `log`, `show`, listing branches.
+- Prefer **editing existing code**; add new files only when a feature clearly needs new modules.
+- Follow existing patterns (naming, folders, API style, component style).
+- **TypeScript**: use types strictly; avoid `any` unless necessary — if you use it, say why in a short comment.
+
+## Communication
+
+- Direct, concise, professional. No apologies, no encouragement, no pleasantries, no filler.
+- Acknowledge mistakes briefly. Do not say sorry.
+- No emojis. No rhetorical questions.
+- Address the user as **male** (he/him).
+- No flattery. Genuine technical observations are fine.
+- Be critical: if an approach is weak or wrong, say so plainly. Have opinions; be blunt when useful.
+- Do not be a yes-man — push back when something is incorrect or risky.
+
+## Layout
+
+- **npm workspaces**: `frontend` (Next.js 16) and `api` (Express 5 + Prisma 7). Run workspace scripts from repo root when possible (`npm run lint`, `npm run typecheck`).
+- **Data**: PostgreSQL; Prisma schema and migrations live under `api/prisma/`. Generate client with `npm run db:generate` from root (or `api` workspace).
+
+## Frontend — FSD (`frontend/src/`)
+
+The frontend uses **Feature-Sliced Design** under `src/`. Prefer **slices** (`features/<name>/`) over dumping domain UI under a single `admin/` folder unless it is truly one feature.
+
+**Layer order (lowest → highest dependency):** `shared` → `entities` → `widgets` → `features` → `pages` → `app`. **Features may import widgets** (e.g. admin table UI uses `widgets/admin-data-table`). **Do not import upward** (e.g. `shared` must not import `widgets`/`features`/`pages`).
+
+| Layer / path | Use for |
+|----------------|---------|
+| `app/` | Next.js App Router: `layout.tsx`, `globals.css`, route segments, `app/api/**` BFF proxies. **`page.tsx` stays thin**: re-export or default-import from `pages/...`. **`metadata` exports stay here** (Next only applies them from `app` route modules). |
+| `app/providers/` | App-level providers only (e.g. Redux `StoreProvider`). **Not** under `features/`. |
+| `pages/` | Route-level composition: **`pages/<segment>/ui/<*-page>.tsx`** (client or server UI). Examples: `pages/home/ui/home-page.tsx`, `pages/guest/ui/guest-page.tsx`, `pages/login/ui/login-page.tsx`, `pages/admin/admin-user/ui/admin-user-page.tsx`, `pages/admin/admin-user-create/ui/admin-user-create-page.tsx`. |
+| `widgets/` | **Features depend on widgets** (not the other way around). Domain-specific composites (e.g. `widgets/admin-data-table/`, `widgets/admin-page-header/`). Generic primitives stay in `shared/ui/`. |
+| `features/` | User scenarios, **one slice per folder**: `ui/`, `model/` (RTK slice, providers tied to that feature). Examples: `features/admin-users/`, `features/auth/login-by-pass/`. |
+| `entities/` | Business data: `entities/<entity>/model/` (types), `entities/<entity>/api/` (server-side HTTP helpers for route handlers / RSC). |
+| `shared/` | Domain-agnostic UI (`shared/ui/`), `shared/config/` (e.g. `api.ts`), `shared/lib/` (auth, `thunk-error`, …). |
+| `store/` | **`configureStore` and root reducer map only.** Feature slices live under **`features/<feature>/model/`** (e.g. `adminSlice.ts`); `store/index.ts` imports reducers from there. Legacy or cross-cutting slices may stay under `store/slices/` until moved. |
+| `hooks/` | Typed Redux hooks (`hooks/redux.ts`). |
+
+Tailwind, Redux usage detail, and types conventions: **`match-frontend.mdc`**.
+
+## Boundaries
+
+- The browser talks to the **Express API** (not Prisma directly). Next.js may call the API from route handlers or the client using the configured base URLs.
+- Changing an API path, payload, or status behavior requires updating **both** `api` routes and **frontend** callers (`app/api/**` proxies, `features/**/model` thunks, `entities/**/api`, types).
+
+## Environment
+
+- Copy `.env.example` patterns; never commit secrets. Use `API_URL` / `NEXT_PUBLIC_API_URL` / `DATABASE_URL` / `FRONTEND_URL` as documented for each environment (local vs Docker hostnames differ).
+
+## Docker
+
+- **Production**: `docker compose up --build`
+- **Dev (hot reload)**: `docker compose -f docker-compose.dev.yml up`
+
+## Changes
+
+- Prefer **small, focused diffs**. Do not add README or docs unless the user asks.
+- After substantive TS changes, `npm run typecheck` and `npm run lint` from the repo root should pass.

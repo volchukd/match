@@ -1,0 +1,17 @@
+---
+description: AI rules when writing or editing tests
+globs:
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "**/*.spec.ts"
+  - "**/*.spec.tsx"
+  - "**/test/**"
+  - "**/__tests__/**"
+alwaysApply: false
+---
+
+# AI — tests
+
+- Prefer existing test patterns and naming in this repo (add Jest/Vitest/Playwright when the project already uses them).
+- Keep tests focused; mock external deps and HTTP APIs.
+- Use shared test utils and fixtures when they exist; do not add new test libraries without a clear reason.
