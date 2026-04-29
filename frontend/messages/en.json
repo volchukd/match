@@ -1,0 +1,99 @@
+{
+  "common": {
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "home": "Home",
+    "guestPage": "Guest page",
+    "openAdmin": "Open Admin",
+    "loading": "Loading…",
+    "save": "Save",
+    "saving": "Saving…",
+    "update": "Update",
+    "orEmail": "or email"
+  },
+  "home": {
+    "title": "Home",
+    "signedInAs": "Signed in as"
+  },
+  "guest": {
+    "title": "Guest",
+    "description": "This page is available without signing in. Sign in to use the rest of the app."
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Use your account to continue",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "submitIdle": "Sign in",
+    "submitBusy": "Signing in…",
+    "noAccount": "No account?",
+    "createOne": "Create one",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithGitHub": "Continue with GitHub",
+    "errorInvalidCredentials": "Invalid email or password.",
+    "errorGeneric": "Sign-in failed. Try again."
+  },
+  "register": {
+    "title": "Create account",
+    "subtitle": "Register to get started",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "passwordHint": "At least {min} characters",
+    "confirmPasswordLabel": "Confirm password",
+    "submitIdle": "Create account",
+    "submitBusy": "Creating account…",
+    "alreadyHaveAccount": "Already have an account?",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithGitHub": "Continue with GitHub",
+    "errorPasswordMismatch": "Passwords do not match.",
+    "errorPasswordTooShort": "Password must be at least {min} characters.",
+    "errorGeneric": "Could not create account.",
+    "accountCreatedSignIn": "Account created. Sign in with your email and password.",
+    "accountCreatedSignInFailed": "Account created but sign-in failed. Try signing in."
+  },
+  "admin": {
+    "usersTitle": "Admin Users",
+    "createUserTitle": "Create User",
+    "backToUsers": "Back to users",
+    "createUser": "Create user",
+    "loadingUsers": "Loading users...",
+    "table": {
+      "colId": "ID",
+      "colCreated": "Created",
+      "colProfile": "Name & email",
+      "colPassword": "Password",
+      "colSessions": "Sessions"
+    },
+    "password": {
+      "placeholder": "New password",
+      "updateIdle": "Update",
+      "updateBusy": "Saving…",
+      "successToast": "Password updated",
+      "errorFallback": "Failed to change password"
+    },
+    "profile": {
+      "namePlaceholder": "Name",
+      "emailPlaceholder": "Email",
+      "saveIdle": "Save",
+      "saveBusy": "Saving…",
+      "successToast": "Profile saved",
+      "errorFallback": "Failed to update profile"
+    },
+    "sessions": {
+      "revokeIdle": "Log out everywhere",
+      "revokeBusy": "Revoking…",
+      "successToast": "Sessions revoked for this user",
+      "errorFallback": "Failed to revoke sessions"
+    },
+    "createForm": {
+      "namePlaceholder": "Name",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Password (min 8 characters)",
+      "submitIdle": "Create user",
+      "submitBusy": "Creating...",
+      "successMessage": "User created successfully.",
+      "errorPrefix": "Error:"
+    }
+  }
+}

@@ -1,11 +1,12 @@
-import { API_BASE_URL_SERVER } from "@/shared/config/api";
+import { ADMIN_API_KEY, API_BASE_URL_SERVER } from "@/shared/config/api";
 
-/** Loads current `sessionVersion` from public `GET /users/:id` (server-side only). */
+/** Loads current `sessionVersion` via the admin endpoint (server-side only). */
 export async function fetchUserSessionVersion(userId: string): Promise<number | null> {
   const base = API_BASE_URL_SERVER.replace(/\/$/, "");
   try {
-    const res = await fetch(`${base}/users/${userId}`, {
+    const res = await fetch(`${base}/admin/users/${userId}`, {
       cache: "no-store",
+      headers: { Authorization: `Bearer ${ADMIN_API_KEY}` },
     });
     if (!res.ok) {
       return null;

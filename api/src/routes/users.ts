@@ -3,7 +3,8 @@ import { Prisma } from "@prisma/client";
 import prisma from "../db.js";
 import { hashPassword } from "../password-hash.js";
 import { normalizeEmail } from "../normalize-email.js";
-import { USER_PUBLIC_SELECT } from "../user-public.js";
+import { USER_PUBLIC_OPEN_SELECT } from "../user-public.js";
+import { MIN_PASSWORD_LENGTH } from "../constants.js";
 
 type UserBody = {
   name?: string;
@@ -11,14 +12,12 @@ type UserBody = {
   password?: string;
 };
 
-const MIN_PASSWORD_LENGTH = 8;
-
 const router = Router();
 
 // GET /users
 router.get("/", async (_req: Request, res: Response) => {
   const users = await prisma.user.findMany({
-    select: USER_PUBLIC_SELECT,
+    select: USER_PUBLIC_OPEN_SELECT,
     orderBy: { createdAt: "desc" },
   });
   res.json(users);
@@ -33,7 +32,7 @@ router.get("/:id", async (req: Request<{ id: string }>, res: Response) => {
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: USER_PUBLIC_SELECT,
+    select: USER_PUBLIC_OPEN_SELECT,
   });
 
   if (!user) {
@@ -62,7 +61,7 @@ router.post("/", async (req: Request<{}, {}, UserBody>, res: Response) => {
     const passwordHash = await hashPassword(password);
     const user = await prisma.user.create({
       data: { name, email, passwordHash },
-      select: USER_PUBLIC_SELECT,
+      select: USER_PUBLIC_OPEN_SELECT,
     });
     return res.status(201).json(user);
   } catch (error: unknown) {
@@ -91,7 +90,7 @@ router.patch("/:id", async (req: Request<{ id: string }, {}, UserBody>, res: Res
     const user = await prisma.user.update({
       where: { id: userId },
       data: { ...(name ? { name } : {}), ...(email ? { email } : {}) },
-      select: USER_PUBLIC_SELECT,
+      select: USER_PUBLIC_OPEN_SELECT,
     });
 
     return res.json(user);

@@ -1,41 +1,59 @@
 import { NextResponse } from "next/server";
+import createMiddleware from "next-intl/middleware";
 import { auth } from "@/shared/lib/auth";
+import { safeCallbackUrl } from "@/shared/lib/safe-callback-url";
+import { routing } from "@/shared/lib/i18n/routing";
 
-function isPublicPath(pathname: string): boolean {
-  if (pathname === "/login" || pathname.startsWith("/login/")) {
-    return true;
+const intlMiddleware = createMiddleware(routing);
+
+function stripLocale(pathname: string): string {
+  for (const locale of routing.locales) {
+    if (pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)) {
+      return pathname.slice(locale.length + 1) || "/";
+    }
   }
-  if (pathname === "/guest" || pathname.startsWith("/guest/")) {
-    return true;
-  }
-  return false;
+  return pathname;
 }
 
-function safeCallbackTarget(raw: string | null): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
-    return "/";
-  }
-  return raw;
+function isPublicPath(strippedPathname: string): boolean {
+  return (
+    strippedPathname === "/login" ||
+    strippedPathname.startsWith("/login/") ||
+    strippedPathname === "/register" ||
+    strippedPathname.startsWith("/register/") ||
+    strippedPathname === "/guest" ||
+    strippedPathname.startsWith("/guest/")
+  );
 }
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
+  const stripped = stripLocale(pathname);
 
-  if (req.auth && (pathname === "/login" || pathname.startsWith("/login/"))) {
-    const nextPath = safeCallbackTarget(req.nextUrl.searchParams.get("callbackUrl"));
+  if (
+    req.auth &&
+    (stripped === "/login" ||
+      stripped.startsWith("/login/") ||
+      stripped === "/register" ||
+      stripped.startsWith("/register/"))
+  ) {
+    const nextPath = safeCallbackUrl(req.nextUrl.searchParams.get("callbackUrl"));
     return NextResponse.redirect(new URL(nextPath, req.nextUrl.origin));
   }
 
-  if (isPublicPath(pathname)) {
-    return NextResponse.next();
+  if (isPublicPath(stripped)) {
+    return intlMiddleware(req);
   }
 
   if (req.auth) {
-    return NextResponse.next();
+    return intlMiddleware(req);
   }
 
   const url = req.nextUrl.clone();
-  url.pathname = "/login";
+  const locale =
+    routing.locales.find((l) => pathname.startsWith(`/${l}/`) || pathname === `/${l}`) ??
+    routing.defaultLocale;
+  url.pathname = `/${locale}/login`;
   const returnTo = `${pathname}${req.nextUrl.search}`;
   url.searchParams.set("callbackUrl", returnTo);
   return NextResponse.redirect(url);

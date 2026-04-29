@@ -1,13 +1,11 @@
 "use client";
 
 import { getSession, signOut, useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { thunkErrorMessage } from "@/shared/lib/thunk-error";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
-import {
-  clearRevokeSessionsError,
-  revokeAdminUserSessions,
-} from "@/features/admin-users/model/adminSlice";
+import { revokeAdminUserSessions } from "@/features/admin-users/model/adminSlice";
 import { normalizeEmail } from "@/shared/lib/normalize-email";
 import AppButton from "@/shared/ui/button/AppButton";
 
@@ -46,7 +44,7 @@ export default function AdminUserRevokeSessionsCell({
   const dispatch = useAppDispatch();
   const { data: session } = useSession();
   const revokeSessionsUserId = useAppSelector((s) => s.admin.revokeSessionsUserId);
-  const revokeSessionsErrorUserId = useAppSelector((s) => s.admin.revokeSessionsErrorUserId);
+  const t = useTranslations("admin.sessions");
 
   const busy = revokeSessionsUserId === userId;
 
@@ -60,9 +58,9 @@ export default function AdminUserRevokeSessionsCell({
         return;
       }
 
-      toast.success("Sessions revoked for this user");
+      toast.success(t("successToast"));
     } catch (err: unknown) {
-      toast.error(thunkErrorMessage(err, "Failed to revoke sessions"));
+      toast.error(thunkErrorMessage(err, t("errorFallback")));
     }
   };
 
@@ -73,12 +71,9 @@ export default function AdminUserRevokeSessionsCell({
         variant="secondary"
         disabled={busy}
         className="w-full min-w-[9rem] sm:w-auto"
-        onClick={() => {
-          if (revokeSessionsErrorUserId === userId) dispatch(clearRevokeSessionsError());
-          void handleClick();
-        }}
+        onClick={() => void handleClick()}
       >
-        {busy ? "Revoking…" : "Log out everywhere"}
+        {busy ? t("revokeBusy") : t("revokeIdle")}
       </AppButton>
     </div>
   );

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import { useTranslations } from "next-intl";
 import AppLink from "@/shared/ui/link/AppLink";
 import LoginForm from "@/features/auth/login-by-pass/ui/LoginForm";
+import LocaleSwitcher from "@/shared/ui/locale-switcher/LocaleSwitcher";
 
 function oauthFlags() {
   const google =
@@ -12,6 +14,7 @@ function oauthFlags() {
 
 export default function LoginPage() {
   const { showGoogle, showGitHub } = oauthFlags();
+  const t = useTranslations();
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-surface-base px-4 py-12 text-fg">
@@ -26,12 +29,15 @@ export default function LoginPage() {
       >
         <LoginForm showGoogle={showGoogle} showGitHub={showGitHub} />
       </Suspense>
-      <p className="mt-10 text-center text-sm text-fg-muted">
-        <AppLink href="/guest">Guest page</AppLink>
+      <div className="mt-6">
+        <LocaleSwitcher />
+      </div>
+      <p className="mt-4 text-center text-sm text-fg-muted">
+        <AppLink href="/guest">{t("common.guestPage")}</AppLink>
         <span className="mx-2 text-border" aria-hidden>
           ·
         </span>
-        <AppLink href="/">Home</AppLink>
+        <AppLink href="/">{t("common.home")}</AppLink>
       </p>
     </main>
   );

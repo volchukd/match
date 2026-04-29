@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { clearCreateError, createAdminUser } from "@/features/admin-users/model/adminSlice";
 import AppButton from "@/shared/ui/button/AppButton";
@@ -10,6 +11,8 @@ import { normalizeEmail } from "@/shared/lib/normalize-email";
 export default function AdminUserCreateForm() {
   const dispatch = useAppDispatch();
   const { creating, createError } = useAppSelector((state) => state.admin);
+  const t = useTranslations("admin.createForm");
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,7 +47,7 @@ export default function AdminUserCreateForm() {
       <div className="grid gap-3">
         <AppInput
           type="text"
-          placeholder="Name"
+          placeholder={t("namePlaceholder")}
           value={name}
           onChange={(event) => {
             setName(event.target.value);
@@ -53,7 +56,7 @@ export default function AdminUserCreateForm() {
         />
         <AppInput
           type="email"
-          placeholder="Email"
+          placeholder={t("emailPlaceholder")}
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
@@ -62,7 +65,7 @@ export default function AdminUserCreateForm() {
         />
         <AppInput
           type="password"
-          placeholder="Password (min 8 characters)"
+          placeholder={t("passwordPlaceholder")}
           value={password}
           autoComplete="new-password"
           onChange={(event) => {
@@ -73,11 +76,15 @@ export default function AdminUserCreateForm() {
       </div>
 
       <AppButton type="submit" disabled={creating} className="mt-4">
-        {creating ? "Creating..." : "Create user"}
+        {creating ? t("submitBusy") : t("submitIdle")}
       </AppButton>
 
-      {createError && <p className="mt-3 text-sm text-danger">Error: {createError}</p>}
-      {created && <p className="mt-3 text-sm text-success">User created successfully.</p>}
+      {createError && (
+        <p className="mt-3 text-sm text-danger">
+          {t("errorPrefix")} {createError}
+        </p>
+      )}
+      {created && <p className="mt-3 text-sm text-success">{t("successMessage")}</p>}
     </form>
   );
 }

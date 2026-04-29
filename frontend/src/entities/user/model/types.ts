@@ -1,17 +1,13 @@
 import type { User as PrismaUserRow } from "@prisma/client";
 
-/**
- * User as returned by the HTTP API: ISO date strings, no `passwordHash`.
- * Single source shape; admin and public routes reuse it.
- */
-type PublicRecord = Omit<PrismaUserRow, "createdAt" | "updatedAt" | "passwordHash"> & {
+type BaseRecord = Omit<PrismaUserRow, "createdAt" | "updatedAt" | "passwordHash"> & {
   createdAt: string;
   updatedAt: string;
 };
 
-/** Types for `/users` and other non-admin user flows. */
+/** Types for `/users` — public routes (no sessionVersion). */
 export namespace User {
-  export type Public = PublicRecord;
+  export type Public = Omit<BaseRecord, "sessionVersion">;
 
   export type CreateBody = Pick<PrismaUserRow, "name" | "email"> & {
     password: string;
@@ -24,11 +20,10 @@ export namespace User {
 }
 
 /**
- * Types for `/admin/users` and admin UI.
- * `Public` / shared bodies alias `User` where the payload is the same.
+ * Types for `/admin/users` — includes sessionVersion for session invalidation UI.
  */
 export namespace AdminUser {
-  export type Public = User.Public;
+  export type Public = BaseRecord;
 
   export type CreateBody = User.CreateBody;
 

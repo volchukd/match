@@ -1,0 +1,76 @@
+---
+description: i18n rules for the Match frontend — enforces next-intl usage, message file structure, and locale routing conventions
+alwaysApply: true
+---
+
+# i18n — next-intl (en / ru)
+
+## Setup
+
+- Library: **next-intl**
+- Locales: `en` (default), `ru` — defined in `frontend/src/shared/lib/i18n/config.ts`
+- Message files: `frontend/messages/en.json` and `frontend/messages/ru.json`
+- Request config: `frontend/src/shared/lib/i18n/request.ts`
+- Routing config: `frontend/src/shared/lib/i18n/routing.ts`
+- All UI routes live under `app/[locale]/`. The `app/api/**` BFF proxies are **outside** the locale segment and must stay there.
+
+## Rules
+
+### Never hardcode UI strings
+
+Every visible string must come from a translation key. No inline English (or Russian) text in JSX.
+
+```tsx
+// ❌ BAD
+<button>Sign in</button>
+<p>Loading users...</p>
+
+// ✅ GOOD
+const t = useTranslations("login");
+<button>{t("submitIdle")}</button>
+```
+
+### Always add keys to both message files
+
+When you add a new key to `en.json`, add the Russian equivalent to `ru.json` in the same diff. Never leave a key missing in one locale.
+
+### Message file structure
+
+Keys are namespaced by feature/page. Follow existing nesting:
+
+```
+common.*        — shared labels (signOut, signIn, save, …)
+home.*          — home page
+guest.*         — guest page
+login.*         — login form + page
+register.*      — register form + page
+admin.*         — all admin UI
+admin.table.*   — table column headers
+admin.password.*
+admin.profile.*
+admin.sessions.*
+admin.createForm.*
+```
+
+Do not dump new keys at the top level — nest under the appropriate namespace.
+
+### Server vs client components
+
+- **Server components** (RSC, page files): use `useTranslations` from `next-intl` — it works in both environments.
+- **Client components** (`"use client"`): same `useTranslations` hook — works because `NextIntlClientProvider` is in `[locale]/layout.tsx`.
+- **Never** import from `next-intl/server` in client components.
+
+### Locale switcher
+
+`shared/ui/locale-switcher/LocaleSwitcher.tsx` — use this component wherever locale switching should be accessible. Currently placed on: home, login, register pages, and admin page headers.
+
+### Middleware
+
+`src/middleware.ts` composes `next-intl`'s middleware with next-auth's `auth()`. Auth redirects produce locale-prefixed paths (e.g. `/en/login`). When modifying middleware, preserve both behaviors.
+
+### Adding a new page
+
+1. Create the route under `app/[locale]/<segment>/page.tsx`.
+2. Add all visible strings to both message files under a new namespace.
+3. Use `useTranslations("<namespace>")` in the page/component.
+4. Do **not** create routes under `app/<segment>/` (outside `[locale]`) unless it is an API route.

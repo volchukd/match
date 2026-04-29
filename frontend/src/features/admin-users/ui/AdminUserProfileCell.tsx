@@ -2,13 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { thunkErrorMessage } from "@/shared/lib/thunk-error";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import type { AdminUser } from "@/entities/user/model/types";
-import {
-  clearProfileUpdateError,
-  updateAdminUserProfile,
-} from "@/features/admin-users/model/adminSlice";
+import { updateAdminUserProfile } from "@/features/admin-users/model/adminSlice";
 import AppButton from "@/shared/ui/button/AppButton";
 import AppInput from "@/shared/ui/input/AppInput";
 import { normalizeEmail } from "@/shared/lib/normalize-email";
@@ -20,7 +18,7 @@ interface AdminUserProfileCellProps {
 export default function AdminUserProfileCell({ user }: AdminUserProfileCellProps) {
   const dispatch = useAppDispatch();
   const profileUpdateUserId = useAppSelector((s) => s.admin.profileUpdateUserId);
-  const profileUpdateErrorUserId = useAppSelector((s) => s.admin.profileUpdateErrorUserId);
+  const t = useTranslations("admin.profile");
 
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
@@ -51,9 +49,9 @@ export default function AdminUserProfileCell({ user }: AdminUserProfileCellProps
           email: emailNorm,
         }),
       ).unwrap();
-      toast.success("Profile saved");
+      toast.success(t("successToast"));
     } catch (err: unknown) {
-      toast.error(thunkErrorMessage(err, "Failed to update profile"));
+      toast.error(thunkErrorMessage(err, t("errorFallback")));
     }
   };
 
@@ -61,31 +59,29 @@ export default function AdminUserProfileCell({ user }: AdminUserProfileCellProps
     <form onSubmit={handleSubmit} className="flex min-w-[220px] max-w-md flex-col gap-2 py-1">
       <AppInput
         type="text"
-        placeholder="Name"
+        placeholder={t("namePlaceholder")}
         value={name}
         autoComplete="name"
         disabled={busy}
         aria-label="User name"
         onChange={(event) => {
           setName(event.target.value);
-          if (profileUpdateErrorUserId === user.id) dispatch(clearProfileUpdateError());
         }}
       />
       <AppInput
         type="email"
-        placeholder="Email"
+        placeholder={t("emailPlaceholder")}
         value={email}
         autoComplete="email"
         disabled={busy}
         aria-label="User email"
         onChange={(event) => {
           setEmail(event.target.value);
-          if (profileUpdateErrorUserId === user.id) dispatch(clearProfileUpdateError());
         }}
       />
       <div className="flex flex-wrap items-center gap-2">
         <AppButton type="submit" disabled={busy || !canSave} variant="secondary">
-          {busy ? "Saving…" : "Save"}
+          {busy ? t("saveBusy") : t("saveIdle")}
         </AppButton>
       </div>
     </form>

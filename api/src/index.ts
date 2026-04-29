@@ -4,6 +4,7 @@ import express from "express";
 import adminRoutes from "./routes/admin.js";
 import authRoutes from "./routes/auth.js";
 import userRoutes from "./routes/users.js";
+import { requireAdminKey } from "./middleware/admin-auth.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
@@ -17,7 +18,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
-app.use("/admin", adminRoutes);
+app.use("/admin", requireAdminKey, adminRoutes);
 
 app.listen(port, () => {
   console.log(`API server running on port ${port}`);

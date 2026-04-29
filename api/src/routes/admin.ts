@@ -4,6 +4,7 @@ import prisma from "../db.js";
 import { hashPassword } from "../password-hash.js";
 import { normalizeEmail } from "../normalize-email.js";
 import { USER_PUBLIC_SELECT } from "../user-public.js";
+import { MIN_PASSWORD_LENGTH } from "../constants.js";
 
 type CreateUserBody = {
   name?: string;
@@ -20,8 +21,6 @@ type UpdateUserBody = {
   email?: string;
 };
 
-const MIN_PASSWORD_LENGTH = 8;
-
 const router = Router();
 
 // GET /admin/users
@@ -35,6 +34,29 @@ router.get("/users", async (_req: Request, res: Response) => {
     return res.json(users);
   } catch {
     return res.status(500).json({ error: "failed to load users" });
+  }
+});
+
+// GET /admin/users/:id
+router.get("/users/:id", async (req: Request<{ id: string }>, res: Response) => {
+  const userId = Number(req.params.id);
+  if (!Number.isInteger(userId) || userId <= 0) {
+    return res.status(400).json({ error: "invalid user id" });
+  }
+
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: USER_PUBLIC_SELECT,
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "user not found" });
+    }
+
+    return res.json(user);
+  } catch {
+    return res.status(500).json({ error: "failed to load user" });
   }
 });
 

@@ -11,15 +11,10 @@ interface AdminState {
   creating: boolean;
   error: string | null;
   createError: string | null;
+  /** userId currently being updated per operation, null when idle */
   passwordChangeUserId: number | null;
-  passwordChangeError: string | null;
-  passwordChangeErrorUserId: number | null;
   profileUpdateUserId: number | null;
-  profileUpdateError: string | null;
-  profileUpdateErrorUserId: number | null;
   revokeSessionsUserId: number | null;
-  revokeSessionsError: string | null;
-  revokeSessionsErrorUserId: number | null;
 }
 
 const initialState: AdminState = {
@@ -29,14 +24,8 @@ const initialState: AdminState = {
   error: null,
   createError: null,
   passwordChangeUserId: null,
-  passwordChangeError: null,
-  passwordChangeErrorUserId: null,
   profileUpdateUserId: null,
-  profileUpdateError: null,
-  profileUpdateErrorUserId: null,
   revokeSessionsUserId: null,
-  revokeSessionsError: null,
-  revokeSessionsErrorUserId: null,
 };
 
 export const fetchAdminUsers = createAsyncThunk("admin/fetchUsers", async () => {
@@ -120,18 +109,6 @@ const adminSlice = createSlice({
     clearCreateError(state) {
       state.createError = null;
     },
-    clearPasswordChangeError(state) {
-      state.passwordChangeError = null;
-      state.passwordChangeErrorUserId = null;
-    },
-    clearProfileUpdateError(state) {
-      state.profileUpdateError = null;
-      state.profileUpdateErrorUserId = null;
-    },
-    clearRevokeSessionsError(state) {
-      state.revokeSessionsError = null;
-      state.revokeSessionsErrorUserId = null;
-    },
   },
   extraReducers: (builder) => {
     builder
@@ -161,8 +138,6 @@ const adminSlice = createSlice({
       })
       .addCase(changeAdminUserPassword.pending, (state, action) => {
         state.passwordChangeUserId = action.meta.arg.userId;
-        state.passwordChangeError = null;
-        state.passwordChangeErrorUserId = null;
       })
       .addCase(changeAdminUserPassword.fulfilled, (state, action: PayloadAction<AdminUser>) => {
         state.passwordChangeUserId = null;
@@ -171,15 +146,11 @@ const adminSlice = createSlice({
           state.users[idx] = action.payload;
         }
       })
-      .addCase(changeAdminUserPassword.rejected, (state, action) => {
+      .addCase(changeAdminUserPassword.rejected, (state) => {
         state.passwordChangeUserId = null;
-        state.passwordChangeError = action.error.message ?? "Unknown error";
-        state.passwordChangeErrorUserId = action.meta.arg.userId;
       })
       .addCase(updateAdminUserProfile.pending, (state, action) => {
         state.profileUpdateUserId = action.meta.arg.userId;
-        state.profileUpdateError = null;
-        state.profileUpdateErrorUserId = null;
       })
       .addCase(updateAdminUserProfile.fulfilled, (state, action: PayloadAction<AdminUser>) => {
         state.profileUpdateUserId = null;
@@ -188,15 +159,11 @@ const adminSlice = createSlice({
           state.users[idx] = action.payload;
         }
       })
-      .addCase(updateAdminUserProfile.rejected, (state, action) => {
+      .addCase(updateAdminUserProfile.rejected, (state) => {
         state.profileUpdateUserId = null;
-        state.profileUpdateError = action.error.message ?? "Unknown error";
-        state.profileUpdateErrorUserId = action.meta.arg.userId;
       })
       .addCase(revokeAdminUserSessions.pending, (state, action) => {
         state.revokeSessionsUserId = action.meta.arg.userId;
-        state.revokeSessionsError = null;
-        state.revokeSessionsErrorUserId = null;
       })
       .addCase(revokeAdminUserSessions.fulfilled, (state, action: PayloadAction<AdminUser>) => {
         state.revokeSessionsUserId = null;
@@ -205,18 +172,11 @@ const adminSlice = createSlice({
           state.users[idx] = action.payload;
         }
       })
-      .addCase(revokeAdminUserSessions.rejected, (state, action) => {
+      .addCase(revokeAdminUserSessions.rejected, (state) => {
         state.revokeSessionsUserId = null;
-        state.revokeSessionsError = action.error.message ?? "Unknown error";
-        state.revokeSessionsErrorUserId = action.meta.arg.userId;
       });
   },
 });
 
-export const {
-  clearCreateError,
-  clearPasswordChangeError,
-  clearProfileUpdateError,
-  clearRevokeSessionsError,
-} = adminSlice.actions;
+export const { clearCreateError } = adminSlice.actions;
 export default adminSlice.reducer;
