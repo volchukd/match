@@ -9,11 +9,15 @@
     "save": "Save",
     "saving": "Saving…",
     "update": "Update",
-    "orEmail": "or email"
+    "orEmail": "or email",
+    "profile": "Profile"
   },
   "home": {
     "title": "Home",
-    "signedInAs": "Signed in as"
+    "subtitle": "Welcome to Match.",
+    "guestStrip": "You are browsing as a guest.",
+    "guestHint": "Sign in to access your profile and the full app.",
+    "signedInHint": "Open your profile below to update your details."
   },
   "guest": {
     "title": "Guest",
@@ -32,6 +36,19 @@
     "continueWithGitHub": "Continue with GitHub",
     "errorInvalidCredentials": "Invalid email or password.",
     "errorGeneric": "Sign-in failed. Try again."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Update your name and email for this account.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "saveIdle": "Save",
+    "saveBusy": "Saving…",
+    "successToast": "Profile saved",
+    "errorFallback": "Could not update profile",
+    "errorNotEditable": "Profile editing is only available for email and password accounts stored in this app (not dev or social sign-in).",
+    "backHome": "Back to home",
+    "displayFallback": "Your profile"
   },
   "register": {
     "title": "Create account",

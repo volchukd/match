@@ -9,11 +9,15 @@
     "save": "Сохранить",
     "saving": "Сохранение…",
     "update": "Обновить",
-    "orEmail": "или email"
+    "orEmail": "или email",
+    "profile": "Профиль"
   },
   "home": {
     "title": "Главная",
-    "signedInAs": "Вы вошли как"
+    "subtitle": "Добро пожаловать в Match.",
+    "guestStrip": "Вы просматриваете страницу как гость.",
+    "guestHint": "Войдите, чтобы открыть профиль и полный функционал приложения.",
+    "signedInHint": "Откройте профиль ниже, чтобы изменить данные."
   },
   "guest": {
     "title": "Гость",
@@ -32,6 +36,19 @@
     "continueWithGitHub": "Продолжить с GitHub",
     "errorInvalidCredentials": "Неверный email или пароль.",
     "errorGeneric": "Ошибка входа. Попробуйте снова."
+  },
+  "profile": {
+    "title": "Профиль",
+    "subtitle": "Измените имя и email для этого аккаунта.",
+    "nameLabel": "Имя",
+    "emailLabel": "Email",
+    "saveIdle": "Сохранить",
+    "saveBusy": "Сохранение…",
+    "successToast": "Профиль сохранён",
+    "errorFallback": "Не удалось обновить профиль",
+    "errorNotEditable": "Редактирование профиля доступно только для аккаунтов с email и паролем в этом приложении (не для dev-входа или соцсетей).",
+    "backHome": "На главную",
+    "displayFallback": "Ваш профиль"
   },
   "register": {
     "title": "Создать аккаунт",

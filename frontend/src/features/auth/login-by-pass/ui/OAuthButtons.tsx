@@ -9,6 +9,8 @@ interface OAuthButtonsProps {
   showGitHub: boolean;
   callbackUrl: string;
   namespace: "login" | "register";
+  /** Backdrop behind the “or email” divider label (defaults for use on flat surfaces). */
+  orEmailBackdropClassName?: string;
 }
 
 export default function OAuthButtons({
@@ -16,6 +18,7 @@ export default function OAuthButtons({
   showGitHub,
   callbackUrl,
   namespace,
+  orEmailBackdropClassName = "bg-surface-base",
 }: OAuthButtonsProps) {
   const t = useTranslations(namespace);
   const tc = useTranslations("common");
@@ -49,7 +52,7 @@ export default function OAuthButtons({
           <span className="w-full border-t border-border" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-surface-base px-2 text-fg-muted">{tc("orEmail")}</span>
+          <span className={`px-2 ${orEmailBackdropClassName} text-fg-muted`}>{tc("orEmail")}</span>
         </div>
       </div>
     </div>

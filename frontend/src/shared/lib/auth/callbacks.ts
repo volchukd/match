@@ -25,7 +25,18 @@ function clearSessionToken(token: JWT): JWT {
 }
 
 export const authCallbacks = {
-  async jwt({ token, user }) {
+  async jwt({ token, user, trigger, session }) {
+    if (trigger === "update" && session && typeof session === "object") {
+      const s = session as { name?: unknown; email?: unknown };
+      if (typeof s.name === "string") {
+        token.name = s.name;
+      }
+      if (typeof s.email === "string") {
+        token.email = s.email;
+      }
+      return token;
+    }
+
     const u = user as User | undefined;
 
     if (u?.id) {
