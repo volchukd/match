@@ -1,5 +1,17 @@
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import RegisterForm from "@/features/auth/register/ui/RegisterForm";
+import LocaleSwitcher from "@/shared/ui/locale-switcher/LocaleSwitcher";
+import {
+  IdentityCardFormBodySkeleton,
+  IdentityCardHero,
+  IdentityCardHeroSkeletonRow,
+  IdentityCardRoot,
+} from "@/shared/ui/identity-card/IdentityCard";
+import {
+  SurfaceGradientLayout,
+  SurfaceGradientPageHeader,
+} from "@/shared/ui/surface-gradient-page/SurfaceGradientPage";
 
 function oauthFlags() {
   const google =
@@ -9,23 +21,30 @@ function oauthFlags() {
   return { showGoogle: google, showGitHub: github };
 }
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const tRegister = await getTranslations("register");
   const { showGoogle, showGitHub } = oauthFlags();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-surface-base px-4 py-12 text-fg">
+    <SurfaceGradientLayout>
+      <SurfaceGradientPageHeader
+        title={tRegister("title")}
+        subtitle={tRegister("subtitle")}
+        actions={<LocaleSwitcher />}
+      />
+
       <Suspense
         fallback={
-          <div className="w-full max-w-sm animate-pulse space-y-4 rounded-xl border border-border bg-surface-muted p-8">
-            <div className="h-8 w-48 rounded bg-border" />
-            <div className="h-10 w-full rounded bg-border" />
-            <div className="h-10 w-full rounded bg-border" />
-            <div className="h-10 w-full rounded bg-border" />
-          </div>
+          <IdentityCardRoot pulse>
+            <IdentityCardHero variant="muted">
+              <IdentityCardHeroSkeletonRow />
+            </IdentityCardHero>
+            <IdentityCardFormBodySkeleton />
+          </IdentityCardRoot>
         }
       >
         <RegisterForm showGoogle={showGoogle} showGitHub={showGitHub} />
       </Suspense>
-    </main>
+    </SurfaceGradientLayout>
   );
 }
