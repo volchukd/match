@@ -14,4 +14,50 @@ model User {
   sessionVersion  Int      @default(0)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  ratingStats     UserRatingStats?
+  reviewsWritten  UserReview[] @relation("ReviewsWrittenByUser")
+  reviewsReceived UserReview[] @relation("ReviewsReceivedByUser")
+}
+
+/// Rolling totals for real votes only; displayed score uses app shrinkage (C, m) over these fields.
+model UserRatingStats {
+  userId      Int @id
+  ratingCount Int @default(0)
+  ratingSum   Int @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// One review (score + optional text) per pair (rater, ratee). Photos hang off this row.
+model UserReview {
+  id        Int      @id @default(autoincrement())
+  raterId   Int
+  rateeId   Int
+  rating    Int
+  body      String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rater  User          @relation("ReviewsWrittenByUser", fields: [raterId], references: [id], onDelete: Cascade)
+  ratee  User          @relation("ReviewsReceivedByUser", fields: [rateeId], references: [id], onDelete: Cascade)
+  photos ReviewPhoto[]
+
+  @@unique([raterId, rateeId])
+  @@index([raterId, createdAt])
+  @@index([rateeId, createdAt])
+}
+
+model ReviewPhoto {
+  id         Int      @id @default(autoincrement())
+  reviewId   Int
+  sortOrder  Int      @default(0)
+  storageKey String
+  mimeType   String?
+  createdAt  DateTime @default(now())
+
+  review UserReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([reviewId])
+  @@index([reviewId, sortOrder])
 }

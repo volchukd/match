@@ -79,7 +79,7 @@ export const authCallbacks = {
       return { ...session, user: null };
     }
 
-    /** Always attach `id` (and token-backed name/email) so client hooks can match the signed-in user to DB rows. */
+    /** Always attach `id` (and token-backed name/email) so client hooks can match the signed-in users to DB rows. */
     const prev = session.user;
     return {
       ...session,

@@ -7,7 +7,39 @@ type BaseRecord = Omit<PrismaUserRow, "createdAt" | "updatedAt" | "passwordHash"
 
 /** Types for `/users` — public routes (no sessionVersion). */
 export namespace User {
-  export type Public = Omit<BaseRecord, "sessionVersion">;
+  export type RatingStats = {
+    ratingCount: number;
+    ratingSum: number;
+  };
+
+  export type Public = Omit<BaseRecord, "sessionVersion"> & {
+    ratingStats: RatingStats | null;
+  };
+
+  export type Review = {
+    id: number;
+    raterId: number;
+    rateeId: number;
+    rating: number;
+    body: string | null;
+    createdAt: string;
+    updatedAt: string;
+  };
+
+  export type PostReviewResponse = {
+    review: Review;
+    ratingStats: RatingStats;
+  };
+
+  /** Row from GET /users/:id/reviews — public list on a member profile. */
+  export type ReviewListItem = {
+    id: number;
+    rating: number;
+    body: string | null;
+    createdAt: string;
+    updatedAt: string;
+    rater: { id: number; name: string };
+  };
 
   export type CreateBody = Pick<PrismaUserRow, "name" | "email"> & {
     password: string;

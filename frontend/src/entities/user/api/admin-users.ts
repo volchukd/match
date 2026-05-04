@@ -19,7 +19,7 @@ export async function fetchAdminUsers(): Promise<AdminUser.Public[]> {
   return data;
 }
 
-/** POST /admin/users — create user (admin). */
+/** POST /admin/users — create users (admin). */
 export async function createAdminUser(body: AdminUser.CreateBody): Promise<AdminUser.Public> {
   const { data } = await axios.post<
     AdminUser.Public,

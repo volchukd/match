@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { Session } from "next-auth";
 import { useTranslations } from "next-intl";
-import AppLink from "@/shared/ui/link/AppLink";
+import AppNavLink from "@/shared/ui/link/AppNavLink";
 import {
   IdentityCardAvatar,
   IdentityCardHero,
@@ -83,13 +83,15 @@ export default function HomePageSessionSection({ status, session }: HomePageSess
         <p className="text-sm leading-relaxed text-fg-secondary">
           {status === "authenticated" ? t("home.signedInHint") : t("home.guestHint")}
         </p>
-        {status !== "authenticated" ? (
+        {status === "authenticated" ? (
           <div className="mt-6">
-            <AppLink href="/login" className="text-base font-medium">
-              {t("common.signIn")}
-            </AppLink>
+            <AppNavLink href="/users">{t("home.browseUsers")}</AppNavLink>
           </div>
-        ) : null}
+        ) : (
+          <div className="mt-6">
+            <AppNavLink href="/login">{t("common.signIn")}</AppNavLink>
+          </div>
+        )}
       </div>
     </IdentityCardRoot>
   );

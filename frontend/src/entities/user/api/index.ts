@@ -5,4 +5,11 @@ export {
   patchAdminUserProfile,
   revokeAdminUserSessions,
 } from "./admin-users";
-export { createUser, patchUserProfile } from "./public-users";
+export {
+  createUser,
+  fetchPublicUserById,
+  fetchPublicUserReviews,
+  fetchPublicUsers,
+  patchUserProfile,
+  postUserReview,
+} from "./public-users";

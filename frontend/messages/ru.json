@@ -17,7 +17,15 @@
     "subtitle": "Добро пожаловать в Match.",
     "guestStrip": "Вы просматриваете страницу как гость.",
     "guestHint": "Войдите, чтобы открыть профиль и полный функционал приложения.",
-    "signedInHint": "Откройте профиль ниже, чтобы изменить данные."
+    "signedInHint": "Откройте профиль ниже, чтобы изменить данные.",
+    "browseUsers": "Участники"
+  },
+  "users": {
+    "title": "Участники",
+    "subtitle": "Люди в Match.",
+    "empty": "Пока никого нет.",
+    "memberFallback": "Участник",
+    "backHome": "На главную"
   },
   "guest": {
     "title": "Гость",
@@ -68,6 +76,40 @@
     "errorGeneric": "Не удалось создать аккаунт.",
     "accountCreatedSignIn": "Аккаунт создан. Войдите с помощью email и пароля.",
     "accountCreatedSignInFailed": "Аккаунт создан, но вход не удался. Попробуйте войти."
+  },
+  "userProfile": {
+    "metadataTitleFallback": "Профиль участника",
+    "title": "Профиль участника",
+    "subtitle": "Открытая информация об этом аккаунте.",
+    "emailLabel": "Email",
+    "memberSinceLabel": "Участник с",
+    "updatedLabel": "Последнее обновление",
+    "dateUnavailable": "—",
+    "backHome": "На главную",
+    "editYourProfile": "Редактировать профиль",
+    "displayFallback": "Участник",
+    "reviewSectionTitle": "Рейтинги и отзывы",
+    "averageRatingLabel": "Средний рейтинг",
+    "averageRatingOutOfTen": "{value} / 10",
+    "reviewCountLabel": "{count, plural, one {# отзыв} few {# отзыва} many {# отзывов} other {# отзывов}}",
+    "ratingSummaryEmpty": "Отзывов пока нет.",
+    "ratingLabel": "Оценка",
+    "ratingHint": "Выберите звезду от 1 (красная, минимум) до 10 (жёлтая, максимум). Стрелками — когда фокус на звезде.",
+    "reviewBodyLabel": "Отзыв (необязательно)",
+    "reviewBodyPlaceholder": "Что впечатлило…",
+    "reviewSubmitIdle": "Отправить отзыв",
+    "reviewSubmitBusy": "Отправка…",
+    "reviewSuccessToast": "Отзыв сохранён",
+    "reviewErrorFallback": "Не удалось сохранить отзыв",
+    "reviewErrorNotDbUser": "Отзывы доступны только при входе через email-пароль в этом приложении (не dev и не социальный вход).",
+    "reviewSignInHint": "Войдите через email и пароль, чтобы оставить оценку.",
+    "reviewSignInLink": "Войти",
+    "reviewsListHeading": "Текстовые отзывы",
+    "reviewRatingOutOfTenSuffix": "/ 10",
+    "reviewByAuthor": "От {name}",
+    "reviewNoWrittenText": "Комментария к этой оценке нет.",
+    "reviewShowMore": "Показать полностью",
+    "reviewShowLess": "Свернуть"
   },
   "admin": {
     "usersTitle": "Пользователи",

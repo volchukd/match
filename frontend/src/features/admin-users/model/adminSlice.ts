@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import axios from "axios";
 import { AdminUser as AdminUserTypes } from "@/entities/user/model/types";
 
-/** Row type for admin user list / forms (API JSON shape). */
+/** Row type for admin users list / forms (API JSON shape). */
 export type AdminUser = AdminUserTypes.Public;
 
 interface AdminState {
@@ -48,9 +48,9 @@ export const createAdminUser = createAsyncThunk(
       return data;
     } catch (error: unknown) {
       if (axios.isAxiosError<{ error?: string }>(error)) {
-        throw new Error(error.response?.data?.error ?? "Failed to create user");
+        throw new Error(error.response?.data?.error ?? "Failed to create users");
       }
-      throw new Error("Failed to create user");
+      throw new Error("Failed to create users");
     }
   },
 );
@@ -64,9 +64,9 @@ export const updateAdminUserProfile = createAsyncThunk(
       return data;
     } catch (error: unknown) {
       if (axios.isAxiosError<{ error?: string }>(error)) {
-        throw new Error(error.response?.data?.error ?? "Failed to update user");
+        throw new Error(error.response?.data?.error ?? "Failed to update users");
       }
-      throw new Error("Failed to update user");
+      throw new Error("Failed to update users");
     }
   },
 );

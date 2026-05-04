@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import AppButton from "@/shared/ui/button/AppButton";
 import AppInput from "@/shared/ui/input/AppInput";
-import AppLink from "@/shared/ui/link/AppLink";
+import AppHomeLink from "@/shared/ui/link/AppHomeLink";
 import {
   IdentityCardAvatar,
   IdentityCardAvatarRow,
@@ -99,9 +99,7 @@ export default function ProfileEditForm() {
       </IdentityCardBody>
 
       <IdentityCardFooterNav>
-        <AppLink href="/" className="font-medium text-fg-secondary hover:text-fg">
-          {t("backHome")}
-        </AppLink>
+        <AppHomeLink>{t("backHome")}</AppHomeLink>
       </IdentityCardFooterNav>
     </IdentityCardRoot>
   );

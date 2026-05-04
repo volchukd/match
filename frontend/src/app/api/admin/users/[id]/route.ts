@@ -11,7 +11,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   const { id } = await context.params;
   const userId = Number(id);
   if (!Number.isInteger(userId) || userId <= 0) {
-    return NextResponse.json({ error: "Invalid user id" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid users id" }, { status: 400 });
   }
 
   try {

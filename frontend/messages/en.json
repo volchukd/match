@@ -17,7 +17,15 @@
     "subtitle": "Welcome to Match.",
     "guestStrip": "You are browsing as a guest.",
     "guestHint": "Sign in to access your profile and the full app.",
-    "signedInHint": "Open your profile below to update your details."
+    "signedInHint": "Open your profile below to update your details.",
+    "browseUsers": "Browse members"
+  },
+  "users": {
+    "title": "Members",
+    "subtitle": "People on Match.",
+    "empty": "No members yet.",
+    "memberFallback": "Member",
+    "backHome": "Back to home"
   },
   "guest": {
     "title": "Guest",
@@ -68,6 +76,40 @@
     "errorGeneric": "Could not create account.",
     "accountCreatedSignIn": "Account created. Sign in with your email and password.",
     "accountCreatedSignInFailed": "Account created but sign-in failed. Try signing in."
+  },
+  "userProfile": {
+    "metadataTitleFallback": "Member profile",
+    "title": "Member profile",
+    "subtitle": "Public information for this account.",
+    "emailLabel": "Email",
+    "memberSinceLabel": "Member since",
+    "updatedLabel": "Last updated",
+    "dateUnavailable": "—",
+    "backHome": "Back to home",
+    "editYourProfile": "Edit your profile",
+    "displayFallback": "Member",
+    "reviewSectionTitle": "Ratings & reviews",
+    "averageRatingLabel": "Average rating",
+    "averageRatingOutOfTen": "{value} / 10",
+    "reviewCountLabel": "{count, plural, one {# review} other {# reviews}}",
+    "ratingSummaryEmpty": "No reviews yet.",
+    "ratingLabel": "Rating",
+    "ratingHint": "Tap a star from 1 (red, lowest) to 10 (yellow, highest). Use arrow keys once a star is focused.",
+    "reviewBodyLabel": "Review (optional)",
+    "reviewBodyPlaceholder": "Say what stood out…",
+    "reviewSubmitIdle": "Submit review",
+    "reviewSubmitBusy": "Submitting…",
+    "reviewSuccessToast": "Review saved",
+    "reviewErrorFallback": "Could not save review",
+    "reviewErrorNotDbUser": "Reviews are only available when signed in with an email account stored in this app (not dev or social sign-in).",
+    "reviewSignInHint": "Sign in with your email account to leave a rating.",
+    "reviewSignInLink": "Sign in",
+    "reviewsListHeading": "Written reviews",
+    "reviewRatingOutOfTenSuffix": "/ 10",
+    "reviewByAuthor": "From {name}",
+    "reviewNoWrittenText": "No written comment with this rating.",
+    "reviewShowMore": "Show full review",
+    "reviewShowLess": "Show less"
   },
   "admin": {
     "usersTitle": "Admin Users",

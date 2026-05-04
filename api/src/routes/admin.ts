@@ -1,4 +1,4 @@
-import { Router, type Request, type Response } from "express";
+import { type Request, type Response, Router } from "express";
 import { Prisma } from "@prisma/client";
 import prisma from "../db.js";
 import { hashPassword } from "../password-hash.js";
@@ -41,7 +41,7 @@ router.get("/users", async (_req: Request, res: Response) => {
 router.get("/users/:id", async (req: Request<{ id: string }>, res: Response) => {
   const userId = Number(req.params.id);
   if (!Number.isInteger(userId) || userId <= 0) {
-    return res.status(400).json({ error: "invalid user id" });
+    return res.status(400).json({ error: "invalid users id" });
   }
 
   try {
@@ -51,12 +51,12 @@ router.get("/users/:id", async (req: Request<{ id: string }>, res: Response) => 
     });
 
     if (!user) {
-      return res.status(404).json({ error: "user not found" });
+      return res.status(404).json({ error: "users not found" });
     }
 
     return res.json(user);
   } catch {
-    return res.status(500).json({ error: "failed to load user" });
+    return res.status(500).json({ error: "failed to load users" });
   }
 });
 
@@ -89,9 +89,9 @@ router.post("/users", async (req: Request<{}, {}, CreateUserBody>, res: Response
     return res.status(201).json(user);
   } catch (error: unknown) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return res.status(409).json({ error: "a user with this email already exists" });
+      return res.status(409).json({ error: "a users with this email already exists" });
     }
-    return res.status(500).json({ error: "failed to create user" });
+    return res.status(500).json({ error: "failed to create users" });
   }
 });
 
@@ -99,7 +99,7 @@ router.post("/users", async (req: Request<{}, {}, CreateUserBody>, res: Response
 router.post("/users/:id/revoke-sessions", async (req: Request<{ id: string }>, res: Response) => {
   const userId = Number(req.params.id);
   if (!Number.isInteger(userId) || userId <= 0) {
-    return res.status(400).json({ error: "invalid user id" });
+    return res.status(400).json({ error: "invalid users id" });
   }
 
   try {
@@ -112,7 +112,7 @@ router.post("/users/:id/revoke-sessions", async (req: Request<{ id: string }>, r
     return res.json(user);
   } catch (error: unknown) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
-      return res.status(404).json({ error: "user not found" });
+      return res.status(404).json({ error: "users not found" });
     }
     return res.status(500).json({ error: "failed to revoke sessions" });
   }
@@ -124,7 +124,7 @@ router.patch(
   async (req: Request<{ id: string }, {}, UpdateUserBody>, res: Response) => {
     const userId = Number(req.params.id);
     if (!Number.isInteger(userId) || userId <= 0) {
-      return res.status(400).json({ error: "invalid user id" });
+      return res.status(400).json({ error: "invalid users id" });
     }
 
     const name = req.body.name?.trim();
@@ -144,12 +144,12 @@ router.patch(
       return res.json(user);
     } catch (error: unknown) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-        return res.status(409).json({ error: "a user with this email already exists" });
+        return res.status(409).json({ error: "a users with this email already exists" });
       }
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
-        return res.status(404).json({ error: "user not found" });
+        return res.status(404).json({ error: "users not found" });
       }
-      return res.status(500).json({ error: "failed to update user" });
+      return res.status(500).json({ error: "failed to update users" });
     }
   },
 );
@@ -160,7 +160,7 @@ router.patch(
   async (req: Request<{ id: string }, {}, ChangePasswordBody>, res: Response) => {
     const userId = Number(req.params.id);
     if (!Number.isInteger(userId) || userId <= 0) {
-      return res.status(400).json({ error: "invalid user id" });
+      return res.status(400).json({ error: "invalid users id" });
     }
 
     const password = req.body.password;
@@ -181,7 +181,7 @@ router.patch(
       return res.json(user);
     } catch (error: unknown) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
-        return res.status(404).json({ error: "user not found" });
+        return res.status(404).json({ error: "users not found" });
       }
       return res.status(500).json({ error: "failed to change password" });
     }
