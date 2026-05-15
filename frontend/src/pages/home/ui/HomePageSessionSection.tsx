@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { Session } from "next-auth";
 import { useTranslations } from "next-intl";
+import PublicMemberRatingSummary from "@/features/leave-review/ui/PublicMemberRatingSummary";
 import AppNavLink from "@/shared/ui/link/AppNavLink";
 import {
   IdentityCardAvatar,
@@ -13,6 +14,7 @@ import {
   IdentityCardHomeBodySkeleton,
   IdentityCardRoot,
 } from "@/shared/ui/identity-card/IdentityCard";
+import { parsePublicRatingUserId } from "@/entities/user/lib/parse-public-rating-user-id";
 import { profileDisplayPrimary } from "@/shared/lib/profile-display";
 import { profileInitials } from "@/shared/lib/profile-initials";
 
@@ -25,6 +27,9 @@ type HomePageSessionSectionProps = {
 
 export default function HomePageSessionSection({ status, session }: HomePageSessionSectionProps) {
   const t = useTranslations();
+
+  const publicRatingUserId =
+    status === "authenticated" ? parsePublicRatingUserId(session?.user?.id) : null;
 
   const primaryDisplayName = profileDisplayPrimary(
     typeof session?.user?.name === "string" ? session.user.name : undefined,
@@ -83,6 +88,7 @@ export default function HomePageSessionSection({ status, session }: HomePageSess
         <p className="text-sm leading-relaxed text-fg-secondary">
           {status === "authenticated" ? t("home.signedInHint") : t("home.guestHint")}
         </p>
+        <PublicMemberRatingSummary publicUserId={publicRatingUserId} className="mt-6" />
         {status === "authenticated" ? (
           <div className="mt-6">
             <AppNavLink href="/users">{t("home.browseUsers")}</AppNavLink>

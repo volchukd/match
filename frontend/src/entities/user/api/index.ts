@@ -13,3 +13,4 @@ export {
   patchUserProfile,
   postUserReview,
 } from "./public-users";
+export { fetchPublicUserByIdClient } from "./fetch-public-user-client";
