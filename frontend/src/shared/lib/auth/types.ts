@@ -7,6 +7,8 @@ declare module "next-auth" {
 
   interface User {
     sessionVersion?: number;
+    /** Set only by credentials authorize — avoids inferring auth kind from user id shape (UUID vs OAuth subject). */
+    tokenAuthKind?: "credentials" | "dev";
   }
 }
 

@@ -4,7 +4,7 @@ import { AdminUser } from "@/entities/user/model/types";
 
 const ADMIN_USERS_URL = `${API_BASE_URL_SERVER}/admin/users`;
 
-const adminUserUrl = (userId: number) => `${API_BASE_URL_SERVER}/admin/users/${userId}`;
+const adminUserUrl = (userId: string) => `${API_BASE_URL_SERVER}/admin/users/${userId}`;
 
 function adminHeaders(extra: Record<string, string> = {}): Record<string, string> {
   return { Authorization: `Bearer ${ADMIN_API_KEY}`, ...extra };
@@ -33,7 +33,7 @@ export async function createAdminUser(body: AdminUser.CreateBody): Promise<Admin
 
 /** PATCH /admin/users/:id — update profile (admin). */
 export async function patchAdminUserProfile(
-  userId: number,
+  userId: string,
   body: AdminUser.UpdateProfileBody,
 ): Promise<AdminUser.Public> {
   const { data } = await axios.patch<
@@ -48,7 +48,7 @@ export async function patchAdminUserProfile(
 
 /** PATCH /admin/users/:id/password — change password (admin). */
 export async function patchAdminUserPassword(
-  userId: number,
+  userId: string,
   body: AdminUser.ChangePasswordBody,
 ): Promise<AdminUser.Public> {
   const { data } = await axios.patch<
@@ -62,7 +62,7 @@ export async function patchAdminUserPassword(
 }
 
 /** POST /admin/users/:id/revoke-sessions — revoke sessions (admin). */
-export async function revokeAdminUserSessions(userId: number): Promise<AdminUser.Public> {
+export async function revokeAdminUserSessions(userId: string): Promise<AdminUser.Public> {
   const { data } = await axios.post<AdminUser.Public, AxiosResponse<AdminUser.Public>, never>(
     `${adminUserUrl(userId)}/revoke-sessions`,
     undefined,

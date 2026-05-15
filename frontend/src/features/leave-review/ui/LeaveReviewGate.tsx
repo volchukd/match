@@ -7,7 +7,7 @@ import type { ReviewsPanelGate } from "@/features/leave-review/model/types";
 
 type LeaveReviewGateProps = {
   gate: ReviewsPanelGate;
-  rateeId: number;
+  rateeId: string;
 };
 
 export default function LeaveReviewGate({ gate, rateeId }: LeaveReviewGateProps) {

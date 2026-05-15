@@ -5,6 +5,7 @@ import { hashPassword } from "../password-hash.js";
 import { normalizeEmail } from "../normalize-email.js";
 import { USER_PUBLIC_SELECT } from "../user-public.js";
 import { MIN_PASSWORD_LENGTH } from "../constants.js";
+import { parseUuidParam } from "../uuid-param.js";
 
 type CreateUserBody = {
   name?: string;
@@ -39,8 +40,8 @@ router.get("/users", async (_req: Request, res: Response) => {
 
 // GET /admin/users/:id
 router.get("/users/:id", async (req: Request<{ id: string }>, res: Response) => {
-  const userId = Number(req.params.id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(req.params.id);
+  if (!userId) {
     return res.status(400).json({ error: "invalid users id" });
   }
 
@@ -97,8 +98,8 @@ router.post("/users", async (req: Request<{}, {}, CreateUserBody>, res: Response
 
 // POST /admin/users/:id/revoke-sessions
 router.post("/users/:id/revoke-sessions", async (req: Request<{ id: string }>, res: Response) => {
-  const userId = Number(req.params.id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(req.params.id);
+  if (!userId) {
     return res.status(400).json({ error: "invalid users id" });
   }
 
@@ -122,8 +123,8 @@ router.post("/users/:id/revoke-sessions", async (req: Request<{ id: string }>, r
 router.patch(
   "/users/:id",
   async (req: Request<{ id: string }, {}, UpdateUserBody>, res: Response) => {
-    const userId = Number(req.params.id);
-    if (!Number.isInteger(userId) || userId <= 0) {
+    const userId = parseUuidParam(req.params.id);
+    if (!userId) {
       return res.status(400).json({ error: "invalid users id" });
     }
 
@@ -158,8 +159,8 @@ router.patch(
 router.patch(
   "/users/:id/password",
   async (req: Request<{ id: string }, {}, ChangePasswordBody>, res: Response) => {
-    const userId = Number(req.params.id);
-    if (!Number.isInteger(userId) || userId <= 0) {
+    const userId = parseUuidParam(req.params.id);
+    if (!userId) {
       return res.status(400).json({ error: "invalid users id" });
     }
 

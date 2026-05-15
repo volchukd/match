@@ -18,8 +18,8 @@ export namespace User {
 
   export type Review = {
     id: number;
-    raterId: number;
-    rateeId: number;
+    raterId: string;
+    rateeId: string;
     rating: number;
     body: string | null;
     createdAt: string;
@@ -38,7 +38,7 @@ export namespace User {
     body: string | null;
     createdAt: string;
     updatedAt: string;
-    rater: { id: number; name: string };
+    rater: { id: string; name: string };
   };
 
   export type CreateBody = Pick<PrismaUserRow, "name" | "email"> & {

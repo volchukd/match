@@ -10,21 +10,18 @@ import { normalizeEmail } from "@/shared/lib/normalize-email";
 import AppButton from "@/shared/ui/button/AppButton";
 
 interface AdminUserRevokeSessionsCellProps {
-  userId: number;
+  userId: string;
   userEmail: string;
 }
 
 function isCurrentSessionUser(
   sessionUserId: string | undefined,
   sessionEmail: string | null | undefined,
-  targetUserId: number,
+  targetUserId: string,
   targetEmail: string,
 ): boolean {
-  if (sessionUserId === String(targetUserId)) {
-    return true;
-  }
   const sid = sessionUserId?.trim();
-  if (sid !== undefined && sid.length > 0 && Number(sid) === targetUserId) {
+  if (sid !== undefined && sid.length > 0 && sid === targetUserId) {
     return true;
   }
   const s = typeof sessionEmail === "string" ? normalizeEmail(sessionEmail) : "";

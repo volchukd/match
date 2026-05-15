@@ -7,6 +7,7 @@ import UserProfilePage from "@/pages/users/user-profile/ui/user-profile-page";
 import { fetchPublicUserById, fetchPublicUserReviews } from "@/entities/user/api";
 import type { User } from "@/entities/user/model/types";
 import type { ReviewsPanelGate } from "@/features/leave-review/model/types";
+import { parseUuidParam } from "@/shared/lib/uuid-param";
 
 type Props = {
   params: Promise<{ locale: string; id: string }>;
@@ -15,8 +16,8 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
   const t = await getTranslations({ locale, namespace: "userProfile" });
-  const userId = Number(id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(id);
+  if (!userId) {
     return { title: t("metadataTitleFallback") };
   }
   try {
@@ -29,8 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
-  const userId = Number(id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(id);
+  if (!userId) {
     notFound();
   }
 
@@ -51,8 +52,8 @@ export default async function Page({ params }: Props) {
 
   const session = await auth();
   const viewerId = session?.user?.id;
-  const isOwnProfile = viewerId !== undefined && viewerId === String(user.id);
-  const isDbViewer = typeof viewerId === "string" && /^\d+$/.test(viewerId);
+  const isOwnProfile = viewerId !== undefined && viewerId === user.id;
+  const isDbViewer = typeof viewerId === "string" && parseUuidParam(viewerId) !== null;
 
   let reviewGate: ReviewsPanelGate = "signIn";
   if (isOwnProfile) {

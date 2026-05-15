@@ -4,6 +4,7 @@ import type { User } from "@/entities/user/model/types";
 import { auth } from "@/shared/lib/auth";
 import { nextJsonFromApiError } from "@/shared/lib/next-json-from-api-error";
 import { normalizeEmail } from "@/shared/lib/normalize-email";
+import { parseUuidParam } from "@/shared/lib/uuid-param";
 
 export async function PATCH(request: Request) {
   const session = await auth();
@@ -12,7 +13,8 @@ export async function PATCH(request: Request) {
   }
 
   const userIdRaw = session.user.id;
-  if (!/^\d+$/.test(userIdRaw)) {
+  const dbUserId = parseUuidParam(userIdRaw);
+  if (!dbUserId) {
     return NextResponse.json({ error: "not_db_user" }, { status: 400 });
   }
 
@@ -37,7 +39,7 @@ export async function PATCH(request: Request) {
   };
 
   try {
-    const user = await patchUserProfile(Number(userIdRaw), payload);
+    const user = await patchUserProfile(dbUserId, payload);
     return NextResponse.json(user);
   } catch (error: unknown) {
     return nextJsonFromApiError(error);

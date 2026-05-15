@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import type { User } from "@/entities/user/model/types";
 import { thunkErrorMessage } from "@/shared/lib/thunk-error";
 
-export function useLeaveReviewForm(rateeId: number) {
+export function useLeaveReviewForm(rateeId: string) {
   const t = useTranslations("userProfile");
   const router = useRouter();
   const busyRef = useRef(false);

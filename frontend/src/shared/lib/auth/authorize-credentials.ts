@@ -52,6 +52,7 @@ export async function authorizeCredentials(
       email,
       name: "Dev user",
       sessionVersion: 0,
+      tokenAuthKind: "dev",
     };
   }
 
@@ -81,5 +82,6 @@ export async function authorizeCredentials(
     email: data.email,
     name: data.name,
     sessionVersion: data.sessionVersion,
+    tokenAuthKind: "credentials",
   };
 }

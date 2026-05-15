@@ -12,7 +12,7 @@ import AppInput from "@/shared/ui/input/AppInput";
 const MIN_LEN = 8;
 
 interface AdminUserPasswordCellProps {
-  userId: number;
+  userId: string;
 }
 
 export default function AdminUserPasswordCell({ userId }: AdminUserPasswordCellProps) {

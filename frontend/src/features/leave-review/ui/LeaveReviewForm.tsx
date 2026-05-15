@@ -6,7 +6,7 @@ import RatingStars1To10 from "@/features/leave-review/ui/RatingStars1To10";
 import { useLeaveReviewForm } from "@/features/leave-review/model/useLeaveReviewForm";
 
 type LeaveReviewFormProps = {
-  rateeId: number;
+  rateeId: string;
 };
 
 export default function LeaveReviewForm({ rateeId }: LeaveReviewFormProps) {

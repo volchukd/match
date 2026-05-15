@@ -8,7 +8,7 @@ import PublicReviewList from "@/features/leave-review/ui/PublicReviewList";
 import ReviewRatingSummary from "@/features/leave-review/ui/ReviewRatingSummary";
 
 type UserProfileReviewsPanelProps = {
-  rateeId: number;
+  rateeId: string;
   ratingStats: User.RatingStats | null | undefined;
   reviews: User.ReviewListItem[];
   gate: ReviewsPanelGate;

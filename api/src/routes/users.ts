@@ -5,6 +5,7 @@ import { hashPassword } from "../password-hash.js";
 import { normalizeEmail } from "../normalize-email.js";
 import { USER_PUBLIC_OPEN_SELECT, USER_PUBLIC_RATING_STATS_SELECT } from "../user-public.js";
 import { MIN_PASSWORD_LENGTH } from "../constants.js";
+import { parseUuidFromBody, parseUuidParam } from "../uuid-param.js";
 
 const MAX_REVIEW_BODY_LENGTH = 8000;
 
@@ -40,19 +41,13 @@ router.get("/", async (_req: Request, res: Response) => {
 router.post(
   "/:id/reviews",
   async (req: Request<{ id: string }, {}, ReviewPostBody>, res: Response) => {
-    const rateeId = Number(req.params.id);
-    const raterIdRaw = req.body?.raterId;
-    const raterId =
-      typeof raterIdRaw === "number" && Number.isInteger(raterIdRaw)
-        ? raterIdRaw
-        : typeof raterIdRaw === "string" && /^\d+$/.test(raterIdRaw.trim())
-          ? Number(raterIdRaw.trim())
-          : NaN;
+    const rateeId = parseUuidParam(req.params.id);
+    const raterId = parseUuidFromBody(req.body?.raterId);
 
-    if (!Number.isInteger(rateeId) || rateeId <= 0) {
+    if (!rateeId) {
       return res.status(400).json({ error: "Invalid users id" });
     }
-    if (!Number.isInteger(raterId) || raterId <= 0) {
+    if (!raterId) {
       return res.status(400).json({ error: "raterId is required" });
     }
     if (raterId === rateeId) {
@@ -147,8 +142,8 @@ router.post(
 
 // GET /users/:id/reviews — received text reviews with rater display name (public).
 router.get("/:id/reviews", async (req: Request<{ id: string }>, res: Response) => {
-  const rateeId = Number(req.params.id);
-  if (!Number.isInteger(rateeId) || rateeId <= 0) {
+  const rateeId = parseUuidParam(req.params.id);
+  if (!rateeId) {
     return res.status(400).json({ error: "Invalid users id" });
   }
 
@@ -178,8 +173,8 @@ router.get("/:id/reviews", async (req: Request<{ id: string }>, res: Response) =
 
 // GET /users/:id
 router.get("/:id", async (req: Request<{ id: string }>, res: Response) => {
-  const userId = Number(req.params.id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(req.params.id);
+  if (!userId) {
     return res.status(400).json({ error: "Invalid users id" });
   }
 
@@ -227,8 +222,8 @@ router.post("/", async (req: Request<{}, {}, UserBody>, res: Response) => {
 
 // PATCH /users/:id
 router.patch("/:id", async (req: Request<{ id: string }, {}, UserBody>, res: Response) => {
-  const userId = Number(req.params.id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(req.params.id);
+  if (!userId) {
     return res.status(400).json({ error: "Invalid users id" });
   }
 
@@ -260,8 +255,8 @@ router.patch("/:id", async (req: Request<{ id: string }, {}, UserBody>, res: Res
 
 // DELETE /users/:id
 router.delete("/:id", async (req: Request<{ id: string }>, res: Response) => {
-  const userId = Number(req.params.id);
-  if (!Number.isInteger(userId) || userId <= 0) {
+  const userId = parseUuidParam(req.params.id);
+  if (!userId) {
     return res.status(400).json({ error: "Invalid users id" });
   }
 

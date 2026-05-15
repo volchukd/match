@@ -12,14 +12,14 @@ export const fetchPublicUsers = cache(async (): Promise<User.Public[]> => {
 });
 
 /** GET /users/:id — public users record (cached per RSC request). */
-export const fetchPublicUserById = cache(async (userId: number): Promise<User.Public> => {
+export const fetchPublicUserById = cache(async (userId: string): Promise<User.Public> => {
   const { data } = await axios.get<User.Public>(`${USERS_URL}/${userId}`);
   return data;
 });
 
 /** GET /users/:id/reviews — reviews left for this member (cached per RSC request). */
 export const fetchPublicUserReviews = cache(
-  async (userId: number): Promise<User.ReviewListItem[]> => {
+  async (userId: string): Promise<User.ReviewListItem[]> => {
     const { data } = await axios.get<User.ReviewListItem[]>(`${USERS_URL}/${userId}/reviews`);
     return data;
   },
@@ -39,9 +39,9 @@ export async function createUser(body: User.CreateBody): Promise<User.Public> {
 
 /** POST /users/:id/reviews — create or replace review (caller must set raterId from a trusted session). */
 export async function postUserReview(
-  rateeId: number,
+  rateeId: string,
   payload: {
-    raterId: number;
+    raterId: string;
     rating: number;
     body: string | null;
   },
@@ -58,7 +58,7 @@ export async function postUserReview(
 
 /** PATCH /users/:id — update profile (server-side; caller must enforce ownership). */
 export async function patchUserProfile(
-  userId: number,
+  userId: string,
   body: User.UpdateProfileBody,
 ): Promise<User.Public> {
   const { data } = await axios.patch<

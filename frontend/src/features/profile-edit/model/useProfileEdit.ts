@@ -10,9 +10,10 @@ import { normalizeEmail } from "@/shared/lib/normalize-email";
 import { profileDisplayPrimary } from "@/shared/lib/profile-display";
 import { profileInitials } from "@/shared/lib/profile-initials";
 import { thunkErrorMessage } from "@/shared/lib/thunk-error";
+import { isUuidString } from "@/shared/lib/uuid-param";
 
 export function canPersistProfile(userId: string): boolean {
-  return /^\d+$/.test(userId);
+  return isUuidString(userId);
 }
 
 export function useProfileEdit() {

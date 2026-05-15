@@ -7,7 +7,7 @@ datasource db {
 }
 
 model User {
-  id              Int      @id @default(autoincrement())
+  id              String   @id @default(uuid()) @db.Uuid
   name            String
   email           String   @unique
   passwordHash    String
@@ -22,7 +22,7 @@ model User {
 
 /// Rolling totals for real votes only; displayed score uses app shrinkage (C, m) over these fields.
 model UserRatingStats {
-  userId      Int @id
+  userId      String @id @db.Uuid
   ratingCount Int @default(0)
   ratingSum   Int @default(0)
 
@@ -32,8 +32,8 @@ model UserRatingStats {
 /// One review (score + optional text) per pair (rater, ratee). Photos hang off this row.
 model UserReview {
   id        Int      @id @default(autoincrement())
-  raterId   Int
-  rateeId   Int
+  raterId   String   @db.Uuid
+  rateeId   String   @db.Uuid
   rating    Int
   body      String?  @db.Text
   createdAt DateTime @default(now())

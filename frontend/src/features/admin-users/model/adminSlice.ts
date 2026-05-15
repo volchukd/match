@@ -12,9 +12,9 @@ interface AdminState {
   error: string | null;
   createError: string | null;
   /** userId currently being updated per operation, null when idle */
-  passwordChangeUserId: number | null;
-  profileUpdateUserId: number | null;
-  revokeSessionsUserId: number | null;
+  passwordChangeUserId: string | null;
+  profileUpdateUserId: string | null;
+  revokeSessionsUserId: string | null;
 }
 
 const initialState: AdminState = {
@@ -57,7 +57,7 @@ export const createAdminUser = createAsyncThunk(
 
 export const updateAdminUserProfile = createAsyncThunk(
   "admin/updateUserProfile",
-  async ({ userId, name, email }: { userId: number; name: string; email: string }) => {
+  async ({ userId, name, email }: { userId: string; name: string; email: string }) => {
     const payload: AdminUserTypes.UpdateProfileBody = { name, email };
     try {
       const { data } = await axios.patch<AdminUser>(`/api/admin/users/${userId}`, payload);
@@ -73,7 +73,7 @@ export const updateAdminUserProfile = createAsyncThunk(
 
 export const revokeAdminUserSessions = createAsyncThunk(
   "admin/revokeUserSessions",
-  async ({ userId }: { userId: number }) => {
+  async ({ userId }: { userId: string }) => {
     try {
       const { data } = await axios.post<AdminUser>(`/api/admin/users/${userId}/revoke-sessions`);
       return data;
@@ -88,7 +88,7 @@ export const revokeAdminUserSessions = createAsyncThunk(
 
 export const changeAdminUserPassword = createAsyncThunk(
   "admin/changeUserPassword",
-  async ({ userId, password }: { userId: number; password: string }) => {
+  async ({ userId, password }: { userId: string; password: string }) => {
     const payload: AdminUserTypes.ChangePasswordBody = { password };
     try {
       const { data } = await axios.patch<AdminUser>(`/api/admin/users/${userId}/password`, payload);

@@ -3,12 +3,15 @@ import type { JWT } from "next-auth/jwt";
 import "./types";
 import { fetchUserSessionVersion } from "./fetch-user-session-version";
 
-function classifyAuthKind(userId: string): "dev" | "credentials" | "oauth" {
-  if (userId.startsWith("dev:")) {
+function authKindFromSignInUser(user: User): "dev" | "credentials" | "oauth" {
+  if (user.tokenAuthKind === "credentials") {
+    return "credentials";
+  }
+  if (user.tokenAuthKind === "dev") {
     return "dev";
   }
-  if (/^\d+$/.test(userId)) {
-    return "credentials";
+  if (user.id?.startsWith("dev:")) {
+    return "dev";
   }
   return "oauth";
 }
@@ -43,7 +46,7 @@ export const authCallbacks = {
       token.sub = u.id;
       token.name = u.name ?? null;
       token.email = u.email ?? null;
-      token.authKind = classifyAuthKind(u.id);
+      token.authKind = authKindFromSignInUser(u);
       if (token.authKind === "dev") {
         token.sessionVersion = u.sessionVersion ?? 0;
       } else if (token.authKind === "credentials") {
