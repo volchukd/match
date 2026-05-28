@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import type { Session } from "next-auth";
 import { useTranslations } from "next-intl";
 import PublicMemberRatingSummary from "@/features/leave-review/ui/PublicMemberRatingSummary";
+import PublicMemberReviewsPreview from "@/features/leave-review/ui/PublicMemberReviewsPreview";
 import AppNavLink from "@/shared/ui/link/AppNavLink";
 import {
   IdentityCardAvatar,
@@ -89,6 +90,7 @@ export default function HomePageSessionSection({ status, session }: HomePageSess
           {status === "authenticated" ? t("home.signedInHint") : t("home.guestHint")}
         </p>
         <PublicMemberRatingSummary publicUserId={publicRatingUserId} className="mt-6" />
+        <PublicMemberReviewsPreview publicUserId={publicRatingUserId} className="mt-8" />
         {status === "authenticated" ? (
           <div className="mt-6">
             <AppNavLink href="/users">{t("home.browseUsers")}</AppNavLink>

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { postUserReview } from "@/entities/user/api";
+import { fetchPublicUserReviews, postUserReview } from "@/entities/user/api";
 import {
   isParsedRouteError,
   type ParsedRouteError,
@@ -9,6 +9,7 @@ import {
 } from "@/entities/user/lib/parse-post-user-review-route";
 import { auth } from "@/shared/lib/auth";
 import { nextJsonFromApiError } from "@/shared/lib/next-json-from-api-error";
+import { parseUuidParam } from "@/shared/lib/uuid-param";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -16,6 +17,26 @@ type RouteContext = {
 
 function nextResponseFromParsedError(parsed: ParsedRouteError) {
   return NextResponse.json({ error: parsed.error }, { status: parsed.status });
+}
+
+export async function GET(_request: Request, context: RouteContext) {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+  const userId = parseUuidParam(id);
+  if (!userId) {
+    return NextResponse.json({ error: "Invalid users id" }, { status: 400 });
+  }
+
+  try {
+    const reviews = await fetchPublicUserReviews(userId);
+    return NextResponse.json(reviews);
+  } catch (error: unknown) {
+    return nextJsonFromApiError(error);
+  }
 }
 
 export async function POST(request: Request, context: RouteContext) {

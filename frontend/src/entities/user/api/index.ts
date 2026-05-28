@@ -14,3 +14,4 @@ export {
   postUserReview,
 } from "./public-users";
 export { fetchPublicUserByIdClient } from "./fetch-public-user-client";
+export { fetchPublicUserReviewsClient } from "./fetch-public-user-reviews-client";

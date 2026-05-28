@@ -18,7 +18,8 @@
     "guestStrip": "You are browsing as a guest.",
     "guestHint": "Sign in to access your profile and the full app.",
     "signedInHint": "Open your profile below to update your details.",
-    "browseUsers": "Browse members"
+    "browseUsers": "Browse members",
+    "latestReviewsHeading": "Latest comments"
   },
   "users": {
     "title": "Members",
